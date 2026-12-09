@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRO DOCTOR AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#edf5e9;
+ color:#17351e;
+}
+.app{
+ max-width:480px;
+ margin:auto;
+ min-height:100vh;
+ background:#f7faf5;
+ padding-bottom:90px;
+}
+header{
+ padding:28px 20px 22px;
+ background:#f7faf5;
+}
+.top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.user{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.avatar{
+ width:45px;height:45px;
+ border-radius:50%;
+ background:#d5e9cf;
+ display:grid;place-items:center;
+ font-size:25px;
+}
+.small{font-size:12px;color:#789078}
+h2{font-size:21px;margin:5px 0}
+.notification{
+ background:#e5f0df;
+ border:0;border-radius:50%;
+ padding:13px;font-size:20px;
+}
+.weather{
+ margin-top:23px;
+ background:linear-gradient(135deg,#35572b,#173d23);
+ color:white;
+ border-radius:25px;
+ padding:23px 20px;
+ box-shadow:0 8px 20px #244c2630;
+}
+.weather-top{
+ display:flex;justify-content:space-between;
+ color:#d8e8d4;font-size:13px;
+}
+.temperature{
+ font-size:55px;margin:18px 0 5px;
+}
+.weather-bottom{
+ display:flex;justify-content:space-between;
+ margin-top:25px;
+ padding-top:15px;
+ border-top:1px solid #ffffff35;
+ font-size:12px;
+}
+main{padding:5px 18px}
+.section{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:23px 0 13px;
+}
+.section h3{margin:0;font-size:19px}
+.see{color:#57964a;font-size:13px}
+.filters{
+ display:flex;gap:9px;
+ overflow-x:auto;padding-bottom:10px;
+}
+.filters button{
+ border:0;border-radius:20px;
+ padding:11px 18px;
+ white-space:nowrap;
+ background:white;color:#46604a;
+}
+.filters button.active{
+ background:#8dcc63;color:#173b20;
+}
+.fields{
+ display:flex;gap:13px;
+ overflow-x:auto;padding-bottom:12px;
+}
+.field{
+ flex:0 0 78%;
+ max-width:280px;
+ background:white;
+ border-radius:19px;
+ overflow:hidden;
+ box-shadow:0 4px 12px #0000000b;
+}
+.field img{
+ width:100%;height:155px;
+ object-fit:cover;
+}
+.field-info{padding:14px}
+.field-info h4{margin:0 0 8px}
+.field-info p{font-size:12px;color:#849084}
+.services{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.service{
+ background:white;
+ border-radius:17px;
+ padding:17px;
+ box-shadow:0 3px 12px #00000009;
+}
+.service span{font-size:27px}
+.service h4{margin:10px 0 5px;font-size:14px}
+.service p{margin:0;color:#829080;font-size:12px}
+.bottom{
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:100%;
+ max-width:480px;
+ background:#173e23;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ padding:12px 5px 20px;
+ border-radius:22px 22px 0 0;
+ z-index:5;
+}
+.nav{
+ border:0;background:transparent;
+ color:#c1d5bf;
+ font-size:11px;
+ display:flex;flex-direction:column;
+ align-items:center;gap:5px;
+}
+.nav b{font-size:21px}
+.nav.active{color:#a5e46d}
+.add{
+ width:51px;height:51px;
+ border-radius:50%;
+ background:#8bd85a;
+ color:#173e23;
+ font-size:27px;
+ border:0;
+}
+button{cursor:pointer}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <div class="top">
+  <div class="user">
+   <div class="avatar">👨🏽‍🌾</div>
+   <div>
+    <div class="small">Hello, Farmer</div>
+    <h2>Welcome back!</h2>
+   </div>
+  </div>
+  <button class="notification">🔔</button>
+ </div>
+
+ <div class="weather">
+  <div class="weather-top">
+   <span>📍 Your Farm Location</span>
+   <span>☀️</span>
+  </div>
+  <div class="temperature">--°C</div>
+  <div>Weather information</div>
+  <div class="weather-bottom">
+   <span>Humidity<br>--%</span>
+   <span>Rainfall<br>-- mm</span>
+   <span>Wind Speed<br>-- km/h</span>
+  </div>
+  <div class="small" style="color:#d8e8d4;margin-top:12px">
+   Weather data will appear when connected.
+  </div>
+ </div>
+</header>
+
+<main>
+ <div class="section">
+  <h3>My Farms</h3>
+  <span class="see">See All →</span>
+ </div>
+
+ <div class="filters">
+  <button class="active">All</button>
+  <button>Crops</button>
+  <button>Vegetables</button>
+  <button>Fruits</button>
+  <button>Livestock</button>
+ </div>
+
+ <div class="fields">
+  <div class="field">
+   <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" alt="Green farm">
+   <div class="field-info">
+    <h4>My Green Farm 🌱</h4>
+    <p>Monitor your crops and improve harvest.</p>
+   </div>
+  </div>
+
+  <div class="field">
+   <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=600" alt="Farm animals">
+   <div class="field-info">
+    <h4>My Livestock 🐄</h4>
+    <p>Manage your animals and their health.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="section">
+  <h3>AI Smart Services</h3>
+  <span class="see">Explore →</span>
+ </div>
+
+ <div class="services">
+  <div class="service">
+   <span>🤖</span>
+   <h4>AI Doctor Chat</h4>
+   <p>Ask your farming questions.</p>
+  </div>
+  <div class="service">
+   <span>🐄</span>
+   <h4>Livestock Doctor</h4>
+   <p>Animal health assistance.</p>
+  </div>
+  <div class="service">
+   <span>📸</span>
+   <h4>AI Image Diagnosis</h4>
+   <p>Upload animal or crop photos.</p>
+  </div>
+  <div class="service">
+   <span>🌱</span>
+   <h4>Soil Doctor</h4>
+   <p>Soil and crop guidance.</p>
+  </div>
+  <div class="service">
+   <span>🛒</span>
+   <h4>Agro Market</h4>
+   <p>Find seeds and fertilizers.</p>
+  </div>
+  <div class="service">
+   <span>📚</span>
+   <h4>Education</h4>
+   <p>Learn modern agriculture.</p>
+  </div>
+ </div>
+</main>
+
+<nav class="bottom">
+ <button class="nav active"><b>⌂</b>Home</button>
+ <button class="nav"><b>♧</b>Farms</button>
+ <button class="add" onclick="alert('Farm registration will be added next.')">+</button>
+ <button class="nav"><b>▤</b>Diagnosis</button>
+ <button class="nav"><b>♙</b>Profile</button>
+</nav>
+
+</div>
+</body>
+  </html>
+    
