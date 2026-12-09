@@ -65,20 +65,19 @@ header{padding:25px 20px}
 }
 
 .avatar{
- width:45px;height:45px;
+ width:45px;
+ height:45px;
  border-radius:50%;
  background:var(--soft);
- display:grid;place-items:center;
+ display:grid;
+ place-items:center;
  font-size:25px;
 }
 
 .small{font-size:12px;color:var(--muted)}
 h2{font-size:21px;margin:5px 0}
 
-.controls{
- display:flex;
- gap:7px;
-}
+.controls{display:flex;gap:7px}
 
 .control{
  border:0;
@@ -176,12 +175,17 @@ main{padding:5px 18px}
 }
 
 .service{
+ display:block;
  background:var(--card);
  border-radius:17px;
  padding:17px;
  box-shadow:var(--shadow);
+ color:var(--text);
+ text-decoration:none;
+ transition:.2s;
 }
 
+.service:active{transform:scale(.97)}
 .service span{font-size:27px}
 .service h4{margin:10px 0 5px;font-size:14px}
 .service p{margin:0;color:var(--muted);font-size:12px}
@@ -228,6 +232,10 @@ main{padding:5px 18px}
 
 button{cursor:pointer}
 
+@media(max-width:350px){
+ .controls{gap:3px}
+ .control{padding:8px;font-size:11px}
+}
 </style>
 </head>
 
@@ -350,54 +358,59 @@ button{cursor:pointer}
 
  <div class="services">
 
-  <div class="service">
+  <a href="chat.html" class="service">
    <span>🤖</span>
-   <h4 data-en="AI Doctor Chat" data-sw="Daktari wa AI">AI Doctor Chat</h4>
+   <h4 data-en="AI Doctor Chat"
+   data-sw="Daktari wa AI">AI Doctor Chat</h4>
    <p data-en="Ask your farming questions."
    data-sw="Uliza maswali ya kilimo.">Ask your farming questions.</p>
-  </div>
+  </a>
 
-  <div class="service">
+  <a href="chat.html" class="service">
    <span>🐄</span>
    <h4 data-en="Livestock Doctor"
    data-sw="Daktari wa Mifugo">Livestock Doctor</h4>
    <p data-en="Animal health assistance."
    data-sw="Msaada wa afya ya mifugo.">Animal health assistance.</p>
-  </div>
+  </a>
 
-  <div class="service">
+  <a href="chat.html" class="service">
    <span>📸</span>
    <h4 data-en="AI Image Diagnosis"
    data-sw="Uchunguzi kwa Picha">AI Image Diagnosis</h4>
    <p data-en="Upload animal or crop photos."
    data-sw="Pakia picha za mimea au mifugo.">Upload animal or crop photos.</p>
-  </div>
+  </a>
 
-  <div class="service">
+  <a href="chat.html" class="service">
    <span>🌱</span>
-   <h4 data-en="Soil Doctor" data-sw="Daktari wa Udongo">Soil Doctor</h4>
+   <h4 data-en="Soil Doctor"
+   data-sw="Daktari wa Udongo">Soil Doctor</h4>
    <p data-en="Soil and crop guidance."
    data-sw="Ushauri wa udongo na mazao.">Soil and crop guidance.</p>
-  </div>
+  </a>
 
-  <div class="service">
+  <a href="chat.html" class="service">
    <span>🛒</span>
-   <h4 data-en="Agro Market" data-sw="Soko la Kilimo">Agro Market</h4>
+   <h4 data-en="Agro Market"
+   data-sw="Soko la Kilimo">Agro Market</h4>
    <p data-en="Find seeds and fertilizers."
    data-sw="Pata mbegu na mbolea.">Find seeds and fertilizers.</p>
-  </div>
+  </a>
 
-  <div class="service">
+  <a href="chat.html" class="service">
    <span>📚</span>
-   <h4 data-en="Education" data-sw="Elimu">Education</h4>
+   <h4 data-en="Education"
+   data-sw="Elimu">Education</h4>
    <p data-en="Learn modern agriculture."
    data-sw="Jifunze kilimo cha kisasa.">Learn modern agriculture.</p>
-  </div>
+  </a>
 
  </div>
 </main>
 
 <nav class="bottom">
+
  <button class="nav active">
   <b>⌂</b>
   <span data-en="Home" data-sw="Nyumbani">Home</span>
@@ -408,7 +421,8 @@ button{cursor:pointer}
   <span data-en="Farms" data-sw="Mashamba">Farms</span>
  </button>
 
- <button class="add" onclick="alert('Farm registration coming soon!')">+</button>
+ <button class="add"
+ onclick="location.href='chat.html'">+</button>
 
  <button class="nav">
   <b>▤</b>
@@ -419,12 +433,12 @@ button{cursor:pointer}
   <b>♙</b>
   <span data-en="Profile" data-sw="Wasifu">Profile</span>
  </button>
+
 </nav>
 
 </div>
 
 <script>
-
 let currentLanguage =
  localStorage.getItem("agroLanguage") || "en";
 
@@ -466,8 +480,8 @@ function changeTheme(){
  localStorage.getItem("agroTheme") || "light";
 
  localStorage.setItem(
-  "agroTheme",
-  currentTheme === "light" ? "dark" : "light"
+ "agroTheme",
+ currentTheme === "light" ? "dark" : "light"
  );
 
  applyTheme();
@@ -479,5 +493,5 @@ applyTheme();
 </script>
 
 </body>
-  </html>
-   
+ </html>
+ 
