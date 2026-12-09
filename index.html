@@ -4,51 +4,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173e23">
 <title>AGRO DOCTOR AI</title>
 
 <style>
+:root{
+ --bg:#edf5e9;
+ --surface:#f7faf5;
+ --card:#ffffff;
+ --text:#17351e;
+ --muted:#789078;
+ --green:#8dcc63;
+ --dark:#173e23;
+ --soft:#e5f0df;
+ --shadow:0 4px 14px #0000000b;
+}
+
+body.dark{
+ --bg:#101a13;
+ --surface:#17251b;
+ --card:#203126;
+ --text:#e6f2e5;
+ --muted:#a0b5a2;
+ --green:#8dcc63;
+ --dark:#0d1b12;
+ --soft:#293b2d;
+ --shadow:0 4px 14px #00000030;
+}
+
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#edf5e9;
- color:#17351e;
+ background:var(--bg);
+ color:var(--text);
+ transition:.25s;
 }
+
 .app{
  max-width:480px;
  margin:auto;
  min-height:100vh;
- background:#f7faf5;
- padding-bottom:90px;
+ background:var(--surface);
+ padding-bottom:100px;
 }
-header{
- padding:28px 20px 22px;
- background:#f7faf5;
-}
+
+header{padding:25px 20px}
+
 .top{
  display:flex;
  align-items:center;
  justify-content:space-between;
 }
+
 .user{
  display:flex;
  align-items:center;
  gap:12px;
 }
+
 .avatar{
  width:45px;height:45px;
  border-radius:50%;
- background:#d5e9cf;
+ background:var(--soft);
  display:grid;place-items:center;
  font-size:25px;
 }
-.small{font-size:12px;color:#789078}
+
+.small{font-size:12px;color:var(--muted)}
 h2{font-size:21px;margin:5px 0}
-.notification{
- background:#e5f0df;
- border:0;border-radius:50%;
- padding:13px;font-size:20px;
+
+.controls{
+ display:flex;
+ gap:7px;
 }
+
+.control{
+ border:0;
+ border-radius:20px;
+ padding:10px;
+ background:var(--soft);
+ color:var(--text);
+ font-size:13px;
+ font-weight:bold;
+}
+
 .weather{
  margin-top:23px;
  background:linear-gradient(135deg,#35572b,#173d23);
@@ -57,73 +98,94 @@ h2{font-size:21px;margin:5px 0}
  padding:23px 20px;
  box-shadow:0 8px 20px #244c2630;
 }
+
 .weather-top{
- display:flex;justify-content:space-between;
- color:#d8e8d4;font-size:13px;
+ display:flex;
+ justify-content:space-between;
+ color:#d8e8d4;
+ font-size:13px;
 }
-.temperature{
- font-size:55px;margin:18px 0 5px;
-}
+
+.temperature{font-size:55px;margin:18px 0 5px}
+
 .weather-bottom{
- display:flex;justify-content:space-between;
+ display:flex;
+ justify-content:space-between;
  margin-top:25px;
  padding-top:15px;
  border-top:1px solid #ffffff35;
  font-size:12px;
 }
+
 main{padding:5px 18px}
+
 .section{
- display:flex;justify-content:space-between;
- align-items:center;margin:23px 0 13px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:23px 0 13px;
 }
+
 .section h3{margin:0;font-size:19px}
-.see{color:#57964a;font-size:13px}
-.filters{
- display:flex;gap:9px;
- overflow-x:auto;padding-bottom:10px;
+.see{color:#70b85c;font-size:13px}
+
+.filters,.fields{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding-bottom:12px;
 }
+
 .filters button{
- border:0;border-radius:20px;
+ border:0;
+ border-radius:20px;
  padding:11px 18px;
  white-space:nowrap;
- background:white;color:#46604a;
+ background:var(--card);
+ color:var(--text);
 }
+
 .filters button.active{
- background:#8dcc63;color:#173b20;
+ background:var(--green);
+ color:#173b20;
 }
-.fields{
- display:flex;gap:13px;
- overflow-x:auto;padding-bottom:12px;
-}
+
 .field{
  flex:0 0 78%;
  max-width:280px;
- background:white;
+ background:var(--card);
  border-radius:19px;
  overflow:hidden;
- box-shadow:0 4px 12px #0000000b;
+ box-shadow:var(--shadow);
 }
+
 .field img{
- width:100%;height:155px;
+ width:100%;
+ height:155px;
  object-fit:cover;
 }
+
 .field-info{padding:14px}
 .field-info h4{margin:0 0 8px}
-.field-info p{font-size:12px;color:#849084}
+.field-info p{font-size:12px;color:var(--muted)}
+
 .services{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:12px;
 }
+
 .service{
- background:white;
+ background:var(--card);
  border-radius:17px;
  padding:17px;
- box-shadow:0 3px 12px #00000009;
+ box-shadow:var(--shadow);
 }
+
 .service span{font-size:27px}
 .service h4{margin:10px 0 5px;font-size:14px}
-.service p{margin:0;color:#829080;font-size:12px}
+.service p{margin:0;color:var(--muted);font-size:12px}
+
 .bottom{
  position:fixed;
  bottom:0;
@@ -131,7 +193,7 @@ main{padding:5px 18px}
  transform:translateX(-50%);
  width:100%;
  max-width:480px;
- background:#173e23;
+ background:var(--dark);
  display:flex;
  justify-content:space-around;
  align-items:center;
@@ -139,24 +201,33 @@ main{padding:5px 18px}
  border-radius:22px 22px 0 0;
  z-index:5;
 }
+
 .nav{
- border:0;background:transparent;
+ border:0;
+ background:transparent;
  color:#c1d5bf;
  font-size:11px;
- display:flex;flex-direction:column;
- align-items:center;gap:5px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
 }
+
 .nav b{font-size:21px}
 .nav.active{color:#a5e46d}
+
 .add{
- width:51px;height:51px;
+ width:51px;
+ height:51px;
  border-radius:50%;
- background:#8bd85a;
+ background:var(--green);
  color:#173e23;
  font-size:27px;
  border:0;
 }
+
 button{cursor:pointer}
+
 </style>
 </head>
 
@@ -165,114 +236,248 @@ button{cursor:pointer}
 
 <header>
  <div class="top">
+
   <div class="user">
    <div class="avatar">👨🏽‍🌾</div>
    <div>
-    <div class="small">Hello, Farmer</div>
-    <h2>Welcome back!</h2>
+    <div class="small" data-en="Hello, Farmer"
+    data-sw="Habari, Mkulima">Hello, Farmer</div>
+
+    <h2 data-en="Welcome back!"
+    data-sw="Karibu tena!">Welcome back!</h2>
    </div>
   </div>
-  <button class="notification">🔔</button>
+
+  <div class="controls">
+   <button class="control" onclick="changeLanguage()"
+   id="languageBtn">🇹🇿 SW</button>
+
+   <button class="control" onclick="changeTheme()"
+   id="themeBtn">🌙</button>
+  </div>
+
  </div>
 
  <div class="weather">
   <div class="weather-top">
-   <span>📍 Your Farm Location</span>
+   <span data-en="📍 Your Farm Location"
+   data-sw="📍 Eneo la Shamba">📍 Your Farm Location</span>
    <span>☀️</span>
   </div>
+
   <div class="temperature">--°C</div>
-  <div>Weather information</div>
+
+  <div data-en="Weather information"
+  data-sw="Taarifa za hali ya hewa">
+  Weather information</div>
+
   <div class="weather-bottom">
-   <span>Humidity<br>--%</span>
-   <span>Rainfall<br>-- mm</span>
-   <span>Wind Speed<br>-- km/h</span>
+   <span data-en="Humidity<br>--%"
+   data-sw="Unyevu<br>--%">Humidity<br>--%</span>
+
+   <span data-en="Rainfall<br>-- mm"
+   data-sw="Mvua<br>-- mm">Rainfall<br>-- mm</span>
+
+   <span data-en="Wind Speed<br>-- km/h"
+   data-sw="Kasi ya upepo<br>-- km/h">
+   Wind Speed<br>-- km/h</span>
   </div>
-  <div class="small" style="color:#d8e8d4;margin-top:12px">
-   Weather data will appear when connected.
+
+  <div class="small"
+  style="color:#d8e8d4;margin-top:12px"
+  data-en="Weather data will appear when connected."
+  data-sw="Taarifa za hali ya hewa zitaonekana baada ya kuunganisha huduma.">
+  Weather data will appear when connected.
   </div>
  </div>
 </header>
 
 <main>
+
  <div class="section">
-  <h3>My Farms</h3>
-  <span class="see">See All →</span>
+  <h3 data-en="My Farms" data-sw="Mashamba Yangu">My Farms</h3>
+  <span class="see" data-en="See All →"
+  data-sw="Ona Yote →">See All →</span>
  </div>
 
  <div class="filters">
-  <button class="active">All</button>
-  <button>Crops</button>
-  <button>Vegetables</button>
-  <button>Fruits</button>
-  <button>Livestock</button>
+  <button class="active" data-en="All" data-sw="Zote">All</button>
+  <button data-en="Crops" data-sw="Mazao">Crops</button>
+  <button data-en="Vegetables" data-sw="Mboga">Vegetables</button>
+  <button data-en="Fruits" data-sw="Matunda">Fruits</button>
+  <button data-en="Livestock" data-sw="Mifugo">Livestock</button>
  </div>
 
  <div class="fields">
+
   <div class="field">
-   <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" alt="Green farm">
+   <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
+   alt="Green farm">
+
    <div class="field-info">
-    <h4>My Green Farm 🌱</h4>
-    <p>Monitor your crops and improve harvest.</p>
+    <h4 data-en="My Green Farm 🌱"
+    data-sw="Shamba Langu 🌱">My Green Farm 🌱</h4>
+
+    <p data-en="Monitor your crops and improve harvest."
+    data-sw="Fuatilia mazao yako na boresha mavuno.">
+    Monitor your crops and improve harvest.</p>
    </div>
   </div>
 
   <div class="field">
-   <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=600" alt="Farm animals">
+   <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=600"
+   alt="Farm animals">
+
    <div class="field-info">
-    <h4>My Livestock 🐄</h4>
-    <p>Manage your animals and their health.</p>
+    <h4 data-en="My Livestock 🐄"
+    data-sw="Mifugo Yangu 🐄">My Livestock 🐄</h4>
+
+    <p data-en="Manage your animals and their health."
+    data-sw="Simamia mifugo yako na afya zao.">
+    Manage your animals and their health.</p>
    </div>
   </div>
+
  </div>
 
  <div class="section">
-  <h3>AI Smart Services</h3>
-  <span class="see">Explore →</span>
+  <h3 data-en="AI Smart Services"
+  data-sw="Huduma Mahiri za AI">AI Smart Services</h3>
+
+  <span class="see" data-en="Explore →"
+  data-sw="Chunguza →">Explore →</span>
  </div>
 
  <div class="services">
+
   <div class="service">
    <span>🤖</span>
-   <h4>AI Doctor Chat</h4>
-   <p>Ask your farming questions.</p>
+   <h4 data-en="AI Doctor Chat" data-sw="Daktari wa AI">AI Doctor Chat</h4>
+   <p data-en="Ask your farming questions."
+   data-sw="Uliza maswali ya kilimo.">Ask your farming questions.</p>
   </div>
+
   <div class="service">
    <span>🐄</span>
-   <h4>Livestock Doctor</h4>
-   <p>Animal health assistance.</p>
+   <h4 data-en="Livestock Doctor"
+   data-sw="Daktari wa Mifugo">Livestock Doctor</h4>
+   <p data-en="Animal health assistance."
+   data-sw="Msaada wa afya ya mifugo.">Animal health assistance.</p>
   </div>
+
   <div class="service">
    <span>📸</span>
-   <h4>AI Image Diagnosis</h4>
-   <p>Upload animal or crop photos.</p>
+   <h4 data-en="AI Image Diagnosis"
+   data-sw="Uchunguzi kwa Picha">AI Image Diagnosis</h4>
+   <p data-en="Upload animal or crop photos."
+   data-sw="Pakia picha za mimea au mifugo.">Upload animal or crop photos.</p>
   </div>
+
   <div class="service">
    <span>🌱</span>
-   <h4>Soil Doctor</h4>
-   <p>Soil and crop guidance.</p>
+   <h4 data-en="Soil Doctor" data-sw="Daktari wa Udongo">Soil Doctor</h4>
+   <p data-en="Soil and crop guidance."
+   data-sw="Ushauri wa udongo na mazao.">Soil and crop guidance.</p>
   </div>
+
   <div class="service">
    <span>🛒</span>
-   <h4>Agro Market</h4>
-   <p>Find seeds and fertilizers.</p>
+   <h4 data-en="Agro Market" data-sw="Soko la Kilimo">Agro Market</h4>
+   <p data-en="Find seeds and fertilizers."
+   data-sw="Pata mbegu na mbolea.">Find seeds and fertilizers.</p>
   </div>
+
   <div class="service">
    <span>📚</span>
-   <h4>Education</h4>
-   <p>Learn modern agriculture.</p>
+   <h4 data-en="Education" data-sw="Elimu">Education</h4>
+   <p data-en="Learn modern agriculture."
+   data-sw="Jifunze kilimo cha kisasa.">Learn modern agriculture.</p>
   </div>
+
  </div>
 </main>
 
 <nav class="bottom">
- <button class="nav active"><b>⌂</b>Home</button>
- <button class="nav"><b>♧</b>Farms</button>
- <button class="add" onclick="alert('Farm registration will be added next.')">+</button>
- <button class="nav"><b>▤</b>Diagnosis</button>
- <button class="nav"><b>♙</b>Profile</button>
+ <button class="nav active">
+  <b>⌂</b>
+  <span data-en="Home" data-sw="Nyumbani">Home</span>
+ </button>
+
+ <button class="nav">
+  <b>♧</b>
+  <span data-en="Farms" data-sw="Mashamba">Farms</span>
+ </button>
+
+ <button class="add" onclick="alert('Farm registration coming soon!')">+</button>
+
+ <button class="nav">
+  <b>▤</b>
+  <span data-en="Diagnosis" data-sw="Uchunguzi">Diagnosis</span>
+ </button>
+
+ <button class="nav">
+  <b>♙</b>
+  <span data-en="Profile" data-sw="Wasifu">Profile</span>
+ </button>
 </nav>
 
 </div>
+
+<script>
+
+let currentLanguage =
+ localStorage.getItem("agroLanguage") || "en";
+
+function applyLanguage(){
+
+ document.querySelectorAll("[data-en]").forEach(element=>{
+  element.innerHTML = element.dataset[currentLanguage];
+ });
+
+ document.getElementById("languageBtn").textContent =
+ currentLanguage === "en" ? "🇹🇿 SW" : "🇬🇧 EN";
+
+ document.documentElement.lang = currentLanguage;
+}
+
+function changeLanguage(){
+
+ currentLanguage =
+ currentLanguage === "en" ? "sw" : "en";
+
+ localStorage.setItem("agroLanguage",currentLanguage);
+
+ applyLanguage();
+}
+
+function applyTheme(){
+
+ const theme = localStorage.getItem("agroTheme") || "light";
+
+ document.body.classList.toggle("dark",theme === "dark");
+
+ document.getElementById("themeBtn").textContent =
+ theme === "dark" ? "☀️" : "🌙";
+}
+
+function changeTheme(){
+
+ const currentTheme =
+ localStorage.getItem("agroTheme") || "light";
+
+ localStorage.setItem(
+  "agroTheme",
+  currentTheme === "light" ? "dark" : "light"
+ );
+
+ applyTheme();
+}
+
+applyLanguage();
+applyTheme();
+
+</script>
+
 </body>
   </html>
-    
+   
