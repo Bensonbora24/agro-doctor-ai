@@ -4,920 +4,959 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agro Doctor AI | MR BORA</title>
+<meta name="theme-color" content="#123d2a">
+<title>Agro Doctor AI | BENSON Agriculture Technology</title>
 
 <style>
-:root {
-    --green: #16803c;
-    --dark: #10552b;
-    --light: #eaf7ed;
-    --white: #ffffff;
-    --text: #26352a;
-    --gray: #f4f7f4;
+:root{
+  --green:#176b43;
+  --dark:#123d2a;
+  --light:#eaf5ee;
+  --lime:#b8df85;
+  --white:#fff;
+  --bg:#f5f8f6;
+  --text:#1d3025;
+  --muted:#718078;
+  --border:#e5ece7;
+  --shadow:0 8px 30px rgba(20,60,39,.07);
+  --radius:18px;
 }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,"Segoe UI",Arial,sans-serif}
+body{background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+/* SIDEBAR */
+.sidebar{
+  width:255px;background:var(--dark);color:white;
+  padding:25px 17px;position:fixed;top:0;bottom:0;left:0;
+  overflow-y:auto;z-index:100;transition:.3s
 }
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 28px;border-bottom:1px solid #ffffff22}
+.brand-icon{width:43px;height:43px;display:grid;place-items:center;background:var(--lime);color:var(--dark);border-radius:13px;font-size:25px}
+.brand h2{font-size:16px}
+.brand small{color:#b9d1c2;font-size:10px;letter-spacing:1px}
+.menu-title{color:#91b39e;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:25px 12px 10px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 13px;margin:4px 0;color:#d5e5da;border-radius:11px;text-decoration:none;font-size:13px;transition:.2s}
+.nav-link:hover,.nav-link.active{background:#24583d;color:white}
+.nav-link.active{border-left:3px solid var(--lime)}
+.nav-icon{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:35px;padding:16px;background:#ffffff14;border-radius:14px;text-align:center}
+.sidebar-bottom strong{display:block;font-size:13px;margin-bottom:5px}
+.sidebar-bottom small{color:#bdd1c4;font-size:11px}
 
-body {
-    background: var(--gray);
-    color: var(--text);
+/* MAIN */
+.main{margin-left:255px;width:calc(100% - 255px);min-width:0}
+.topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:50}
+.top-left{display:flex;align-items:center;gap:15px}
+.topbar h3{font-size:16px}
+.topbar p{color:var(--muted);font-size:11px;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:14px}
+.status{color:var(--green);background:var(--light);padding:8px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.profile-small{width:38px;height:38px;background:var(--dark);color:white;border-radius:50%;display:grid;place-items:center;font-weight:700;overflow:hidden}
+.profile-small img{width:100%;height:100%;object-fit:cover}
+.mobile-menu{display:none;background:none;border:0;font-size:25px;color:var(--dark)}
+.content{padding:30px;max-width:1600px;margin:auto}
+.page{display:none;animation:appear .25s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* GENERAL */
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.section-heading h2{font-size:22px;color:var(--dark)}
+.section-heading p{color:var(--muted);font-size:13px;margin-top:5px}
+.btn{border:none;padding:11px 17px;border-radius:10px;background:var(--green);color:white;font-size:12px;font-weight:700;transition:.2s}
+.btn:hover{background:var(--dark);transform:translateY(-1px)}
+.btn-light{background:var(--light);color:var(--green)}
+.btn-light:hover{background:#d8ecdf;color:var(--dark)}
+.card{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:18px}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* HERO */
+.hero{min-height:260px;background:linear-gradient(90deg,rgba(11,48,30,.96),rgba(19,78,48,.72)),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85");background-size:cover;background-position:center;border-radius:23px;padding:38px;color:white;display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden;margin-bottom:23px}
+.hero-content{max-width:560px}
+.hero-tag{display:inline-block;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:14px}
+.hero h1{font-size:clamp(27px,4vw,39px);line-height:1.15;margin-bottom:13px}
+.hero p{color:#e0eee5;font-size:14px;line-height:1.7}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .btn{background:var(--lime);color:var(--dark)}
+.hero .btn-light{background:#ffffff26;color:white;border:1px solid #ffffff55}
+.hero-symbol{font-size:105px;opacity:.9;padding:20px}
+
+/* STATS */
+.stat-card{display:flex;align-items:center;gap:15px}
+.stat-icon{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;border-radius:14px;background:var(--light);font-size:23px}
+.stat-card h3{font-size:25px;color:var(--dark)}
+.stat-card p{color:var(--muted);font-size:12px;margin-top:4px}
+.dashboard-lower{margin-top:22px}
+.quick-action{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.quick-action:last-child{border-bottom:0}
+.quick-action .stat-icon{width:42px;height:42px}
+.quick-action strong{display:block;font-size:13px;margin-bottom:4px}
+.quick-action small{color:var(--muted);font-size:11px}
+.quick-action .arrow{margin-left:auto;color:var(--green)}
+
+/* FORMS */
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.form-control{width:100%;padding:12px 13px;border:1px solid #dce6df;background:#fbfdfb;border-radius:10px;outline:none;font-size:13px;color:var(--text)}
+.form-control:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b4317}
+textarea.form-control{resize:vertical;min-height:105px}
+.result{display:none;background:var(--light);border:1px solid #d3e9d9;padding:16px;border-radius:12px;margin-top:16px;line-height:1.7;font-size:13px}
+.upload-box{border:2px dashed #c8ddce;padding:25px;text-align:center;border-radius:14px;background:#fbfefb;margin-bottom:16px}
+.preview{width:100%;max-height:230px;object-fit:contain;margin-top:12px;border-radius:10px;display:none}
+
+/* GALLERY */
+.gallery-card{overflow:hidden;padding:0}
+.gallery-card img{width:100%;height:165px;object-fit:cover;display:block}
+.gallery-info{padding:16px}
+.gallery-info h3{font-size:15px;margin-bottom:6px}
+.gallery-info p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* CHAT */
+.chat-window{height:390px;overflow-y:auto;padding:17px;background:#f8fbf9;border:1px solid var(--border);border-radius:13px;margin-bottom:13px}
+.message{max-width:85%;padding:12px 14px;border-radius:13px;margin-bottom:12px;font-size:13px;line-height:1.6}
+.message.bot{background:white;border:1px solid var(--border)}
+.message.user{background:var(--green);color:white;margin-left:auto}
+.chat-input{display:flex;gap:9px}
+.chat-input input{flex:1;min-width:0}
+
+/* PROFILE */
+.profile-header{background:linear-gradient(120deg,#123d2a,#26784e);border-radius:20px;padding:28px;color:white;display:flex;align-items:center;gap:22px;margin-bottom:20px}
+.profile-avatar{width:105px;height:105px;border-radius:50%;background:#ffffff22;border:3px solid #ffffffaa;display:grid;place-items:center;font-size:42px;overflow:hidden;flex-shrink:0}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-header h2{font-size:23px;margin-bottom:7px}
+.profile-header p{font-size:12px;color:#d9eee0}
+.profile-preview{width:100px;height:100px;object-fit:cover;border-radius:50%;display:none;margin:12px 0;border:3px solid #dceee2}
+
+/* WEATHER */
+.weather-hero{background:linear-gradient(130deg,#123d2a,#287c52);color:white;border-radius:20px;padding:25px;margin-bottom:20px}
+.weather-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.weather-place{font-size:14px;color:#d8eee0}
+.weather-temp{font-size:52px;font-weight:800;margin:12px 0}
+.weather-description{font-size:15px;color:#e0eee5}
+.weather-icon{font-size:75px}
+.weather-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.weather-detail{background:#ffffff18;border:1px solid #ffffff25;padding:13px;border-radius:13px}
+.weather-detail span{display:block;font-size:11px;color:#d7e9dd;margin-bottom:7px}
+.weather-detail strong{font-size:16px}
+.forecast-card{text-align:center}
+.forecast-card .day-icon{font-size:29px;margin:10px 0}
+.forecast-card strong{font-size:14px}
+.forecast-card p{font-size:11px;color:var(--muted);margin-top:6px}
+.weather-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:15px}
+.weather-search{display:flex;gap:9px}
+.weather-search input{flex:1;min-width:0}
+.loading{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+/* COMMUNITY */
+.post{margin-bottom:15px}
+.post-image{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-top:12px}
+.post-actions{display:flex;gap:15px;margin-top:13px}
+.post-actions button{border:none;background:none;color:var(--green);font-size:12px;font-weight:700}
+
+/* CHART */
+.chart-bars{height:190px;display:flex;align-items:end;justify-content:space-around;gap:15px;padding:15px 5px 0;border-bottom:1px solid var(--border)}
+.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}
+.bar{width:min(45px,80%);background:linear-gradient(180deg,#8acb9c,var(--green));border-radius:8px 8px 0 0}
+.bar-wrap small{font-size:10px;color:var(--muted)}
+
+/* ABOUT */
+.about-logo{width:90px;height:90px;border-radius:23px;display:grid;place-items:center;background:var(--dark);color:var(--lime);font-size:43px;margin-bottom:17px}
+.benson{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--dark)}
+.brand-subtitle{font-size:10px;color:var(--green);font-weight:800;letter-spacing:2px;margin-top:4px}
+footer{text-align:center;padding:25px;margin-top:35px;border-top:1px solid var(--border);color:var(--muted);font-size:11px;line-height:1.8}
+
+@media(max-width:1050px){
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-header {
-    background: var(--dark);
-    color: white;
-    padding: 18px 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+@media(max-width:760px){
+  .sidebar{transform:translateX(-100%);width:270px}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;width:100%}
+  .mobile-menu{display:block}
+  .topbar{padding:0 16px;height:67px}
+  .topbar h3{font-size:14px}
+  .status{display:none}
+  .content{padding:17px}
+  .hero{padding:27px 22px;min-height:280px}
+  .hero-symbol{display:none}
+  .hero h1{font-size:28px}
+  .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
+  .section-heading{align-items:flex-start;flex-direction:column}
+  .weather-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-header{align-items:flex-start;flex-direction:column}
 }
-
-header h2 {
-    font-size: 23px;
+@media(min-width:500px) and (max-width:760px){
+  .grid-3,.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-header span {
-    color: #b9f6c8;
-}
-
-.layout {
-    display: flex;
-    min-height: calc(100vh - 70px);
-}
-
-.sidebar {
-    width: 245px;
-    background: #123d25;
-    color: white;
-    padding: 22px 15px;
-    flex-shrink: 0;
-}
-
-.sidebar h3 {
-    margin: 5px 10px 20px;
-    color: #a9e9b9;
-}
-
-.sidebar button {
-    width: 100%;
-    border: none;
-    background: transparent;
-    color: white;
-    text-align: left;
-    padding: 13px;
-    margin: 3px 0;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-.sidebar button:hover,
-.sidebar button.active {
-    background: var(--green);
-}
-
-.main {
-    flex: 1;
-    padding: 25px;
-    min-width: 0;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-.page-title {
-    color: var(--dark);
-    margin-bottom: 20px;
-}
-
-.welcome {
-    background: linear-gradient(120deg, #126332, #39a85d);
-    color: white;
-    padding: 30px;
-    border-radius: 14px;
-    margin-bottom: 25px;
-}
-
-.welcome h1 {
-    margin-bottom: 10px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,.06);
-}
-
-.card h3 {
-    color: var(--green);
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: #647168;
-}
-
-.number {
-    font-size: 28px;
-    font-weight: bold;
-    color: var(--dark);
-}
-
-button.primary {
-    background: var(--green);
-    color: white;
-    border: none;
-    padding: 11px 18px;
-    border-radius: 7px;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-button.primary:hover {
-    background: var(--dark);
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin: 9px 0;
-    border: 1px solid #ccd8ce;
-    border-radius: 7px;
-    font-size: 15px;
-}
-
-textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.form-box {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    max-width: 650px;
-    margin-bottom: 25px;
-}
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 18px;
-    margin: 20px 0;
-}
-
-.gallery-card {
-    background: white;
-    padding: 10px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,.08);
-    overflow: hidden;
-}
-
-.gallery-card img {
-    width: 100%;
-    height: 155px;
-    object-fit: cover;
-    border-radius: 9px;
-    display: block;
-}
-
-.gallery-card h3 {
-    color: var(--dark);
-    padding: 10px 3px 3px;
-}
-
-.gallery-card p {
-    color: #718076;
-    font-size: 13px;
-}
-
-.result, .post, .record, .lesson {
-    background: white;
-    padding: 18px;
-    border-radius: 10px;
-    margin: 12px 0;
-    box-shadow: 0 2px 8px rgba(0,0,0,.05);
-}
-
-.post img {
-    width: 100%;
-    max-width: 450px;
-    max-height: 300px;
-    object-fit: cover;
-    border-radius: 9px;
-    display: block;
-    margin: 12px 0;
-}
-
-.chat-box {
-    background: white;
-    padding: 18px;
-    border-radius: 12px;
-    max-width: 750px;
-}
-
-#chatMessages {
-    height: 300px;
-    overflow-y: auto;
-    border: 1px solid #e0e9e1;
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 12px;
-}
-
-.message {
-    background: var(--light);
-    padding: 10px;
-    border-radius: 8px;
-    margin: 8px 0;
-}
-
-.user-message {
-    background: #d9ebff;
-    text-align: right;
-}
-
-footer {
-    text-align: center;
-    background: #123d25;
-    color: white;
-    padding: 25px;
-    margin-top: 35px;
-}
-
-footer h3 {
-    color: #a9e9b9;
-    margin: 8px;
-}
-
-.small {
-    color: #718076;
-    font-size: 13px;
-}
-
-@media(max-width: 750px) {
-    .layout {
-        display: block;
-    }
-
-    .sidebar {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 4px;
-    }
-
-    .sidebar h3 {
-        grid-column: 1 / -1;
-    }
-
-    .main {
-        padding: 15px;
-    }
+@media print{
+  .sidebar,.topbar,footer,.no-print{display:none!important}
+  .main{margin:0;width:100%}
+  .content{padding:0}
+  .page{display:none!important}
+  #reports{display:block!important}
+  body{background:white}
+  .card{box-shadow:none}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>
-    <h2>🌱 Agro Doctor <span>AI</span></h2>
-    <p>Smart Agriculture Platform</p>
-</header>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">🌿</div>
+    <div><h2>AGRO DOCTOR AI</h2><small>SMART FARMING PLATFORM</small></div>
+  </div>
 
-<div class="layout">
+  <div class="menu-title">MAIN MENU</div>
+  <a href="#" class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+  <a href="#" class="nav-link" data-page="profile"><span class="nav-icon">👤</span>My Profile</a>
+  <a href="#" class="nav-link" data-page="weather"><span class="nav-icon">🌤️</span>Weather Conditions</a>
+  <a href="#" class="nav-link" data-page="crop-doctor"><span class="nav-icon">🌱</span>Crop Doctor AI</a>
+  <a href="#" class="nav-link" data-page="crop-gallery"><span class="nav-icon">🌾</span>Crop Gallery</a>
+  <a href="#" class="nav-link" data-page="livestock-doctor"><span class="nav-icon">🐄</span>Livestock Doctor</a>
+  <a href="#" class="nav-link" data-page="livestock-gallery"><span class="nav-icon">🐓</span>Livestock Gallery</a>
+  <a href="#" class="nav-link" data-page="ai-assistant"><span class="nav-icon">🤖</span>AI Assistant</a>
 
-<aside class="sidebar">
-    <h3>🌿 AGRO MENU</h3>
+  <div class="menu-title">FARM MANAGEMENT</div>
+  <a href="#" class="nav-link" data-page="analytics"><span class="nav-icon">📊</span>Analytics</a>
+  <a href="#" class="nav-link" data-page="community"><span class="nav-icon">👨‍🌾</span>Farm Community</a>
+  <a href="#" class="nav-link" data-page="learning"><span class="nav-icon">📚</span>Learning Center</a>
+  <a href="#" class="nav-link" data-page="reports"><span class="nav-icon">📄</span>Farm Reports</a>
 
-    <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
-    <button onclick="showPage('crops',this)">🌱 Crop Gallery</button>
-    <button onclick="showPage('cropdoctor',this)">🩺 Crop Doctor</button>
-    <button onclick="showPage('livestock',this)">🐄 Livestock Gallery</button>
-    <button onclick="showPage('livestockdoctor',this)">🐓 Livestock Doctor</button>
-    <button onclick="showPage('analytics',this)">📊 Analytics</button>
-    <button onclick="showPage('chat',this)">🤖 AI Chat</button>
-    <button onclick="showPage('learning',this)">📚 Learning Center</button>
-    <button onclick="showPage('community',this)">👨‍🌾 Farm Community</button>
-    <button onclick="showPage('reports',this)">📄 Farm Reports</button>
-    <button onclick="showPage('about',this)">ℹ️ About Us</button>
+  <div class="menu-title">INFORMATION</div>
+  <a href="#" class="nav-link" data-page="about"><span class="nav-icon">ℹ️</span>About Us</a>
+
+  <div class="sidebar-bottom">
+    <strong>🌿 BENSON AGRICULTURE</strong>
+    <small>Technology for smarter farming</small>
+  </div>
 </aside>
 
 <main class="main">
+<header class="topbar">
+  <div class="top-left">
+    <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+    <div><h3 id="pageTitle">Dashboard</h3><p>Agro Doctor AI Management System</p></div>
+  </div>
+  <div class="top-actions">
+    <span class="status">● System Demo</span>
+    <div class="profile-small" id="topAvatar">B</div>
+  </div>
+</header>
+
+<div class="content">
 
 <!-- DASHBOARD -->
-<section id="dashboard" class="page active">
+<section class="page active" id="dashboard">
+  <div class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">WELCOME TO SMART AGRICULTURE</span>
+      <h1>Grow Better.<br>Farm Smarter.</h1>
+      <p>Your digital farming companion. Explore crop care, livestock management, weather information and agricultural learning.</p>
+      <div class="hero-buttons">
+        <button class="btn" onclick="showPage('crop-doctor')">🌱 Open Crop Doctor</button>
+        <button class="btn btn-light" onclick="showPage('weather')">🌤️ Check Weather</button>
+      </div>
+    </div>
+    <div class="hero-symbol">🌿</div>
+  </div>
 
-<div class="welcome">
-    <h1>Welcome to Agro Doctor AI 🌱</h1>
-    <p>Your smart partner in crop farming and livestock management.</p>
-    <p>Founder: MR BORA</p>
-</div>
+  <div class="grid grid-4">
+    <div class="card stat-card"><div class="stat-icon">🌾</div><div><h3 id="cropCount">0</h3><p>Crop Checks</p></div></div>
+    <div class="card stat-card"><div class="stat-icon">🐄</div><div><h3 id="animalCount">0</h3><p>Livestock Quantity</p></div></div>
+    <div class="card stat-card"><div class="stat-icon">👨‍🌾</div><div><h3 id="postCount">0</h3><p>Community Posts</p></div></div>
+    <div class="card stat-card"><div class="stat-icon">📚</div><div><h3>06</h3><p>Learning Topics</p></div></div>
+  </div>
 
-<h2 class="page-title">Farm Dashboard</h2>
-
-<div class="cards">
+  <div class="grid grid-2 dashboard-lower">
     <div class="card">
-        <h3>🌱 Crops</h3>
-        <div class="number" id="cropCount">0</div>
-        <p>Registered crops</p>
+      <h2 style="font-size:18px;margin-bottom:8px">Quick Actions</h2>
+      <div class="quick-action" onclick="showPage('profile')"><div class="stat-icon">👤</div><div><strong>My Profile</strong><small>Manage your farmer information</small></div><span class="arrow">→</span></div>
+      <div class="quick-action" onclick="showPage('weather')"><div class="stat-icon">🌤️</div><div><strong>Weather Conditions</strong><small>Check weather and forecast</small></div><span class="arrow">→</span></div>
+      <div class="quick-action" onclick="showPage('crop-doctor')"><div class="stat-icon">🌱</div><div><strong>Crop Doctor</strong><small>Describe a crop problem</small></div><span class="arrow">→</span></div>
+      <div class="quick-action" onclick="showPage('learning')"><div class="stat-icon">📚</div><div><strong>Learning Center</strong><small>Learn modern farming</small></div><span class="arrow">→</span></div>
     </div>
-
     <div class="card">
-        <h3>🐄 Livestock</h3>
-        <div class="number" id="animalCount">0</div>
-        <p>Registered animals</p>
+      <h2 style="font-size:18px;margin-bottom:10px">Farming Tip 🌿</h2>
+      <div style="background:var(--light);padding:19px;border-radius:13px;margin-top:17px">
+        <div style="font-size:29px">💧</div>
+        <h3 style="font-size:15px;margin:8px 0">Water Management</h3>
+        <p class="small" style="line-height:1.8">Monitor soil moisture and water crops according to their needs. Check weather forecasts before planning irrigation.</p>
+      </div>
     </div>
-
-    <div class="card">
-        <h3>👨‍🌾 Community</h3>
-        <div class="number" id="postCount">0</div>
-        <p>Farm posts</p>
-    </div>
-</div>
-
-<h2>Explore Agriculture</h2>
-
-<div class="gallery">
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" alt="Green farm">
-        <h3>Crop Farming</h3>
-        <p>Learn modern crop production.</p>
-    </div>
-
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1516467508483-a7212fabe31a?w=600" alt="Farm animals">
-        <h3>Livestock Farming</h3>
-        <p>Manage your farm animals.</p>
-    </div>
-</div>
-
+  </div>
 </section>
 
-<!-- CROP GALLERY -->
-<section id="crops" class="page">
-<h2 class="page-title">🌱 Crop Gallery</h2>
-<p>Explore different types of crops.</p>
+<!-- PROFILE -->
+<section class="page" id="profile">
+  <div class="section-heading">
+    <div><h2>👤 My Profile</h2><p>Manage your personal and farm information.</p></div>
+  </div>
 
-<div class="gallery">
+  <div class="profile-header">
+    <div class="profile-avatar" id="profileAvatar">👨‍🌾</div>
+    <div>
+      <h2 id="profileDisplayName">Farmer Name</h2>
+      <p id="profileDisplayLocation">Your farm location</p>
+      <p style="margin-top:8px">🌿 Agro Doctor AI Farmer</p>
+    </div>
+  </div>
 
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1601593768794-5f1f5b3a6f1a?w=600" alt="Maize">
-        <h3>Maize</h3>
-        <p>Mahindi</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:17px">Personal Information</h3>
+      <form id="profileForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input class="form-control" id="farmerName" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input class="form-control" id="farmerPhone" type="tel" placeholder="Enter phone number">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input class="form-control" id="farmerEmail" type="email" placeholder="Enter email address">
+        </div>
+        <div class="form-group">
+          <label>Farm Location</label>
+          <input class="form-control" id="farmerLocation" placeholder="Example: Morogoro, Tanzania">
+        </div>
+        <div class="form-group">
+          <label>Farm Type</label>
+          <select class="form-control" id="farmerType">
+            <option value="">Select farm type</option>
+            <option>Crop Farming</option>
+            <option>Livestock Farming</option>
+            <option>Mixed Farming</option>
+            <option>Poultry Farming</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Profile Picture</label>
+          <input class="form-control" type="file" id="profileImage" accept="image/*">
+          <img id="profilePreview" class="profile-preview" alt="Profile preview">
+        </div>
+        <button class="btn" type="submit">Save Profile</button>
+      </form>
+      <div class="result" id="profileResult"></div>
     </div>
 
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600" alt="Tomatoes">
-        <h3>Tomatoes</h3>
-        <p>Nyanya</p>
+    <div class="card">
+      <h3 style="margin-bottom:13px">Profile Information</h3>
+      <p class="muted small" style="line-height:1.8">Your profile helps organize your farm information in Agro Doctor AI. You can update your information whenever you need.</p>
+      <div style="background:var(--light);padding:18px;border-radius:13px;margin-top:18px">
+        <div style="font-size:28px">🔒</div>
+        <h3 style="font-size:15px;margin:8px 0">Your Profile Data</h3>
+        <p class="small" style="line-height:1.8">This demo saves profile information in this browser using local storage. It is not uploaded to an online server.</p>
+      </div>
+      <button class="btn btn-light" style="margin-top:15px" onclick="clearProfile()">Clear Profile</button>
+    </div>
+  </div>
+</section>
+
+<!-- WEATHER -->
+<section class="page" id="weather">
+  <div class="section-heading">
+    <div><h2>🌤️ Weather Conditions</h2><p>Check current weather and forecast for your area.</p></div>
+    <button class="btn btn-light" onclick="loadWeather()">↻ Refresh</button>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:9px">Search City or Town</label>
+    <div class="weather-search">
+      <input class="form-control" id="weatherCity" placeholder="Enter city, e.g. Morogoro">
+      <button class="btn" onclick="searchWeather()">Search</button>
+    </div>
+    <p class="muted small" style="margin-top:9px">Enter a town or city name to view its weather.</p>
+  </div>
+
+  <div id="weatherStatus" class="loading">Search for a location to load weather information.</div>
+
+  <div id="weatherDisplay" style="display:none">
+    <div class="weather-hero">
+      <div class="weather-top">
+        <div>
+          <div class="weather-place" id="weatherLocation">Location</div>
+          <div class="weather-temp" id="weatherTemp">--°C</div>
+          <div class="weather-description" id="weatherDescription">Loading...</div>
+          <p style="font-size:12px;color:#d8eee0;margin-top:9px" id="weatherRange"></p>
+        </div>
+        <div class="weather-icon" id="weatherIcon">🌤️</div>
+      </div>
+      <div class="weather-details">
+        <div class="weather-detail"><span>💧 Humidity</span><strong id="weatherHumidity">--%</strong></div>
+        <div class="weather-detail"><span>💨 Wind Speed</span><strong id="weatherWind">-- km/h</strong></div>
+        <div class="weather-detail"><span>🌧️ Rain Chance</span><strong id="weatherRain">--%</strong></div>
+        <div class="weather-detail"><span>🌡️ Feels Like</span><strong id="weatherFeels">--°C</strong></div>
+      </div>
     </div>
 
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600" alt="Potatoes">
-        <h3>Potatoes</h3>
-        <p via="x">Viazi</p>
+    <div class="section-heading">
+      <div><h2>5-Day Forecast</h2><p>Upcoming daily weather outlook.</p></div>
     </div>
+    <div class="grid grid-3" id="forecastGrid"></div>
 
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1508747703725-719777637510?w=600" alt="Vegetables">
-        <h3>Vegetables</h3>
-        <p>Mboga za majani</p>
-    </div>
-
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600" alt="Corn">
-        <h3>Sweet Corn</h3>
-        <p>Mahindi matamu</p>
-    </div>
-
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600" alt="Plants">
-        <h3>Green Plants</h3>
-        <p>Mimea mbalimbali</p>
-    </div>
-
-</div>
+    <p class="weather-note">Weather data is provided by Open-Meteo. Forecasts can change. Check local weather authority updates before making important farm decisions.</p>
+  </div>
 </section>
 
 <!-- CROP DOCTOR -->
-<section id="cropdoctor" class="page">
-<h2 class="page-title">🩺 Crop Doctor</h2>
-
-<div class="form-box">
-    <h3>Upload Crop Image</h3>
-    <p>Choose an image of your crop for viewing.</p>
-
-    <input type="file" id="cropImage" accept="image/*"
-    onchange="previewImage(this,'cropPreview')">
-
-    <img id="cropPreview" style="max-width:100%;display:none;margin-top:15px;border-radius:10px;">
-
-    <textarea id="cropProblem" placeholder="Describe the problem with your crop..."></textarea>
-
-    <button class="primary" onclick="cropCheck()">Submit Crop Information</button>
-    <div id="cropResult" class="result"></div>
-</div>
-
-<p class="small">Demo only: this page does not automatically detect plant diseases. Consult an agricultural expert for diagnosis.</p>
+<section class="page" id="crop-doctor">
+  <div class="section-heading"><div><h2>🌱 Crop Doctor AI</h2><p>Describe a crop problem and review general guidance.</p></div></div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:17px">Crop Problem Information</h3>
+      <form id="cropForm">
+        <div class="form-group"><label>Crop Name</label>
+          <select class="form-control" id="cropName" required>
+            <option value="">Select crop</option><option>Maize</option><option>Beans</option><option>Tomatoes</option><option>Rice</option><option>Cassava</option><option>Banana</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Describe the Problem</label><textarea class="form-control" id="cropProblem" placeholder="Example: My maize leaves are turning yellow..." required></textarea></div>
+        <div class="form-group">
+          <label>Upload Crop Photo (Optional)</label>
+          <div class="upload-box">📷<p class="small muted">Choose a photo</p><input type="file" id="cropImage" accept="image/*"><img id="cropPreview" class="preview" alt="Crop preview"></div>
+        </div>
+        <button class="btn" type="submit">Check Problem</button>
+      </form>
+      <div class="result" id="cropResult"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:13px">Important Information</h3>
+      <p class="muted small" style="line-height:1.8">This demonstration gives general educational suggestions based on the words you enter. It does not identify plant diseases from images and is not a substitute for professional diagnosis.</p>
+      <div class="quick-action"><div class="stat-icon">🔎</div><div><strong>Observe the crop</strong><small>Check leaves, stems and roots.</small></div></div>
+      <div class="quick-action"><div class="stat-icon">💧</div><div><strong>Check water conditions</strong><small>Look for too much or too little water.</small></div></div>
+      <div class="quick-action"><div class="stat-icon">👨‍🌾</div><div><strong>Ask an agricultural expert</strong><small>Get confirmation before treatment.</small></div></div>
+    </div>
+  </div>
 </section>
 
-<!-- LIVESTOCK GALLERY -->
-<section id="livestock" class="page">
-<h2 class="page-title">🐄 Livestock Gallery</h2>
-<p>Explore different farm animals.</p>
-
-<div class="gallery">
-
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?w=600" alt="Cow">
-        <h3>Cattle</h3>
-        <p>Ng'ombe</p>
-    </div>
-
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1524024973431-2ad916746881?w=600" alt="Goat">
-        <h3>Goats</h3>
-        <p>Mbuzi</p>
-    </div>
-
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600" alt="Chicken">
-        <h3>Chicken</h3>
-        <p>Kuku</p>
-    </div>
-
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=600" alt="Sheep">
-        <h3>Sheep</h3>
-        <p>Kondoo</p>
-    </div>
-
-    <div class="gallery-card">
-        <img src="https://images.unsplash.com/photo-1516467508483-a7212fabe31a?w=600" alt="Pig">
-        <h3>Pigs</h3>
-        <p>Nguruwe</p>
-    </div>
-
-</div>
+<!-- CROP GALLERY -->
+<section class="page" id="crop-gallery">
+  <div class="section-heading"><div><h2>🌾 Crop Gallery</h2><p>Explore common agricultural crops.</p></div></div>
+  <div class="grid grid-3">
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1601593768790-8e1b5b4a1d5e?auto=format&fit=crop&w=700&q=80" alt="Maize"><div class="gallery-info"><h3>Maize</h3><p>A major food crop. Good soil preparation and proper spacing are important.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=700&q=80" alt="Tomatoes"><div class="gallery-info"><h3>Tomatoes</h3><p>Require suitable watering, sunlight and regular crop monitoring.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=700&q=80" alt="Beans"><div class="gallery-info"><h3>Beans</h3><p>A useful food crop that can support soil fertility in crop rotations.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1536630596251-b4b68b7f7a0d?auto=format&fit=crop&w=700&q=80" alt="Rice"><div class="gallery-info"><h3>Rice</h3><p>Needs suitable varieties and good water management.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&w=700&q=80" alt="Banana"><div class="gallery-info"><h3>Banana</h3><p>Benefits from fertile soil, moisture and good field management.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=700&q=80" alt="Cassava"><div class="gallery-info"><h3>Cassava</h3><p>An important root crop. Use healthy planting materials.</p></div></div>
+  </div>
 </section>
 
 <!-- LIVESTOCK DOCTOR -->
-<section id="livestockdoctor" class="page">
-<h2 class="page-title">🐓 Livestock Doctor</h2>
+<section class="page" id="livestock-doctor">
+  <div class="section-heading"><div><h2>🐄 Livestock Doctor</h2><p>Register and manage your livestock records.</p></div></div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:18px">Register Animal</h3>
+      <form id="animalForm">
+        <div class="form-group"><label>Animal Name / Identification</label><input class="form-control" id="animalName" placeholder="Example: Cow 001" required></div>
+        <div class="form-group"><label>Animal Type</label><select class="form-control" id="animalType" required><option value="">Select animal</option><option>Cattle</option><option>Goat</option><option>Sheep</option><option>Chicken</option><option>Pig</option><option>Other</option></select></div>
+        <div class="form-group"><label>Quantity</label><input class="form-control" type="number" id="animalQuantity" min="1" required></div>
+        <div class="form-group"><label>Notes</label><textarea class="form-control" id="animalNotes" placeholder="Enter general information..."></textarea></div>
+        <button class="btn" type="submit">Save Animal Record</button>
+      </form>
+    </div>
+    <div class="card"><h3 style="margin-bottom:12px">Animal Health Reminder</h3><p class="muted small" style="line-height:1.8">Observe your animals regularly. Changes in appetite, movement or behaviour may require attention from a qualified veterinary professional.</p><div style="background:var(--light);padding:18px;border-radius:12px;margin-top:17px"><div style="font-size:28px">🩺</div><h3 style="margin:8px 0">Professional Care</h3><p class="small" style="line-height:1.7">This page is a record-management demonstration. It does not diagnose animal diseases or prescribe veterinary treatment.</p></div></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3 style="margin-bottom:15px">Livestock Records</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="text-align:left;background:var(--light)"><th style="padding:12px">Name / ID</th><th style="padding:12px">Type</th><th style="padding:12px">Quantity</th><th style="padding:12px">Notes</th><th style="padding:12px">Action</th></tr></thead><tbody id="animalTable"></tbody></table></div></div>
+</section>
 
-<div class="form-box">
-    <h3>Livestock Registration</h3>
+<!-- LIVESTOCK GALLERY -->
+<section class="page" id="livestock-gallery">
+  <div class="section-heading"><div><h2>🐓 Livestock Gallery</h2><p>Explore different types of farm animals.</p></div></div>
+  <div class="grid grid-3">
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=700&q=80" alt="Cattle"><div class="gallery-info"><h3>Cattle</h3><p>Important for milk, meat and other farm products.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=700&q=80" alt="Goats"><div class="gallery-info"><h3>Goats</h3><p>Can be raised for meat and milk, depending on breed.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=700&q=80" alt="Chicken"><div class="gallery-info"><h3>Chicken</h3><p>Raised for eggs and meat. Good housing and hygiene matter.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1457140072488-3a6a0d1e4f7b?auto=format&fit=crop&w=700&q=80" alt="Sheep"><div class="gallery-info"><h3>Sheep</h3><p>Require suitable grazing, shelter and regular health checks.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=700&q=80" alt="Pig"><div class="gallery-info"><h3>Pigs</h3><p>Need clean housing, balanced feed and proper veterinary care.</p></div></div>
+    <div class="card gallery-card"><img src="https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=700&q=80" alt="Farm animals"><div class="gallery-info"><h3>Farm Animals</h3><p>Good management supports animal welfare and farm productivity.</p></div></div>
+  </div>
+</section>
 
-    <input type="text" id="animalName" placeholder="Animal name">
-
-    <select id="animalType">
-        <option value="">Select animal type</option>
-        <option>Cattle</option>
-        <option>Goats</option>
-        <option>Chicken</option>
-        <option>Sheep</option>
-        <option>Pigs</option>
-    </select>
-
-    <input type="number" id="animalQuantity" placeholder="Number of animals" min="1">
-
-    <textarea id="animalNotes" placeholder="Health condition or additional information"></textarea>
-
-    <button class="primary" onclick="addAnimal()">Register Livestock</button>
-</div>
-
-<h3>Registered Livestock</h3>
-<div id="animalList"></div>
+<!-- AI ASSISTANT -->
+<section class="page" id="ai-assistant">
+  <div class="section-heading"><div><h2>🤖 Agro AI Assistant</h2><p>Ask general questions about agriculture.</p></div></div>
+  <div class="card">
+    <div class="chat-window" id="chatWindow"><div class="message bot">Hello! Welcome to Agro Doctor AI. 🌿<br>I can provide simple general farming information. What would you like to learn today?</div></div>
+    <div class="chat-input"><input class="form-control" id="chatInput" placeholder="Type your farming question..."><button class="btn" onclick="sendMessage()">Send</button><button class="btn btn-light" onclick="voiceInput()">🎤</button></div>
+    <p class="muted small" style="margin-top:12px">Demo assistant: responses are based on simple keywords, not a connected AI model.</p>
+  </div>
 </section>
 
 <!-- ANALYTICS -->
-<section id="analytics" class="page">
-<h2 class="page-title">📊 Farm Analytics</h2>
-
-<div class="cards">
-    <div class="card">
-        <h3>Crop Records</h3>
-        <p class="number" id="analyticsCrops">0</p>
-    </div>
-
-    <div class="card">
-        <h3>Animal Records</h3>
-        <p class="number" id="analyticsAnimals">0</p>
-    </div>
-</div>
-
-<div class="card">
-    <h3>Farm Activity</h3>
-    <canvas id="farmChart" width="600" height="250"
-    style="width:100%;max-width:600px;"></canvas>
-    <p class="small">Chart shows sample/demo activity, not measured farm production.</p>
-</div>
-</section>
-
-<!-- AI CHAT -->
-<section id="chat" class="page">
-<h2 class="page-title">🤖 Agro Doctor Chat</h2>
-
-<div class="chat-box">
-    <div id="chatMessages">
-        <div class="message">
-            Welcome to Agro Doctor AI! Ask a general farming question.
-        </div>
-    </div>
-
-    <input type="text" id="chatInput" placeholder="Type your question...">
-
-    <button class="primary" onclick="sendMessage()">Send Message</button>
-    <button class="primary" onclick="startVoice()">🎤 Voice Input</button>
-</div>
-
-<p class="small">Demo chat: answers are simple sample guidance, not generated by a connected AI model.</p>
-</section>
-
-<!-- LEARNING CENTER -->
-<section id="learning" class="page">
-<h2 class="page-title">📚 Agricultural Learning Center</h2>
-
-<div class="lesson">
-    <h3>1. Introduction to Crop Farming</h3>
-    <p>Crop farming is the practice of growing plants for food, income and other uses.</p>
-</div>
-
-<div class="lesson">
-    <h3>2. Soil Preparation</h3>
-    <p>Prepare soil properly and use suitable farming methods for your crop and location.</p>
-</div>
-
-<div class="lesson">
-    <h3>3. Water Management</h3>
-    <p>Provide crops with suitable water while avoiding waterlogging.</p>
-</div>
-
-<div class="lesson">
-    <h3>4. Livestock Management</h3>
-    <p>Provide animals with clean water, balanced feed, shelter and proper care.</p>
-</div>
-
-<div class="lesson">
-    <h3>5. Poultry Farming</h3>
-    <p>Keep poultry housing clean and follow suitable vaccination guidance from a veterinarian.</p>
-</div>
-
-<div class="lesson">
-    <h3>6. Farm Records</h3>
-    <p>Record farm expenses, production, sales and animal numbers to monitor progress.</p>
-</div>
+<section class="page" id="analytics">
+  <div class="section-heading"><div><h2>📊 Farm Analytics</h2><p>Overview of records entered into this demo.</p></div></div>
+  <div class="grid grid-3">
+    <div class="card stat-card"><div class="stat-icon">🌾</div><div><h3 id="analyticsCrops">0</h3><p>Crop Checks</p></div></div>
+    <div class="card stat-card"><div class="stat-icon">🐄</div><div><h3 id="analyticsAnimals">0</h3><p>Animal Quantity</p></div></div>
+    <div class="card stat-card"><div class="stat-icon">👨‍🌾</div><div><h3 id="analyticsPosts">0</h3><p>Community Posts</p></div></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3 style="margin-bottom:5px">Example Farm Activity</h3><p class="muted small">Illustrative chart — not real farm production data.</p><div class="chart-bars"><div class="bar-wrap"><div class="bar" style="height:45%"></div><small>Jan</small></div><div class="bar-wrap"><div class="bar" style="height:70%"></div><small>Feb</small></div><div class="bar-wrap"><div class="bar" style="height:55%"></div><small>Mar</small></div><div class="bar-wrap"><div class="bar" style="height:85%"></div><small>Apr</small></div><div class="bar-wrap"><div class="bar" style="height:65%"></div><small>May</small></div><div class="bar-wrap"><div class="bar" style="height:95%"></div><small>Jun</small></div></div></div>
 </section>
 
 <!-- COMMUNITY -->
-<section id="community" class="page">
-<h2 class="page-title">👨‍🌾 Farm Community</h2>
+<section class="page" id="community">
+  <div class="section-heading"><div><h2>👨‍🌾 Farm Community</h2><p>Share farming experiences on this device.</p></div></div>
+  <div class="card" style="margin-bottom:20px">
+    <h3 style="margin-bottom:15px">Create a Farm Post</h3>
+    <form id="postForm">
+      <div class="form-group"><label>Write your message</label><textarea class="form-control" id="postText" required placeholder="Share your farming experience..."></textarea></div>
+      <div class="form-group"><label>Upload Photo (Optional)</label><input type="file" id="postImage" class="form-control" accept="image/*"></div>
+      <button class="btn" type="submit">Publish Post</button>
+    </form>
+  </div>
+  <div id="postsContainer"></div>
+  <p class="muted small">Posts are only stored temporarily in this browser session. They are not uploaded to an online community.</p>
+</section>
 
-<div class="form-box">
-    <h3>Share Your Farm Progress</h3>
-
-    <input type="text" id="postName" placeholder="Your name">
-    <textarea id="postDescription" placeholder="Describe your farming progress..."></textarea>
-    <input type="file" id="postImage" accept="image/*">
-
-    <button class="primary" onclick="addPost()">Share Post</button>
-</div>
-
-<div id="communityPosts"></div>
-
-<p class="small">Demo: posts are stored temporarily in this browser and are not shared with other users.</p>
+<!-- LEARNING -->
+<section class="page" id="learning">
+  <div class="section-heading"><div><h2>📚 Learning Center</h2><p>Build your agricultural knowledge step by step.</p></div></div>
+  <div class="grid grid-2">
+    <div class="card"><div class="stat-icon">🌱</div><h3 style="margin:12px 0 8px">1. Crop Production</h3><p class="muted small">Learn about land preparation, seed selection, planting, spacing, weeding and harvesting.</p></div>
+    <div class="card"><div class="stat-icon">💧</div><h3 style="margin:12px 0 8px">2. Irrigation</h3><p class="muted small">Understand water requirements, irrigation methods and efficient water management.</p></div>
+    <div class="card"><div class="stat-icon">🐄</div><h3 style="margin:12px 0 8px">3. Livestock Management</h3><p class="muted small">Study animal housing, feeding, hygiene, welfare and record keeping.</p></div>
+    <div class="card"><div class="stat-icon">🌿</div><h3 style="margin:12px 0 8px">4. Soil Management</h3><p class="muted small">Learn about soil types, soil fertility, compost and soil conservation.</p></div>
+    <div class="card"><div class="stat-icon">🐛</div><h3 style="margin:12px 0 8px">5. Pest Management</h3><p class="muted small">Learn how to monitor pests and use safe integrated pest management methods.</p></div>
+    <div class="card"><div class="stat-icon">💰</div><h3 style="margin:12px 0 8px">6. Farm Business</h3><p class="muted small">Understand budgeting, farm records, marketing and planning.</p></div>
+  </div>
 </section>
 
 <!-- REPORTS -->
-<section id="reports" class="page">
-<h2 class="page-title">📄 Farm Reports</h2>
-
-<div class="card">
-    <h3>Farm Summary</h3>
-    <p>Total registered livestock: <strong id="reportAnimals">0</strong></p>
-    <p>Total community posts: <strong id="reportPosts">0</strong></p>
-
-    <button class="primary" onclick="printReport()">Print Farm Report</button>
-</div>
+<section class="page" id="reports">
+  <div class="section-heading"><div><h2>📄 Farm Reports</h2><p>View a summary of records created in this session.</p></div><button class="btn no-print" onclick="window.print()">🖨 Print Report</button></div>
+  <div class="card">
+    <div style="text-align:center;padding:15px;border-bottom:1px solid var(--border)"><div style="font-size:30px">🌿</div><h2 style="color:var(--dark);margin:7px 0">AGRO DOCTOR AI</h2><p class="muted small">BENSON AGRICULTURE TECHNOLOGY</p><p class="muted small">Farm Activity Report</p></div>
+    <div class="grid grid-3" style="margin-top:22px"><div><p class="muted small">Crop Checks</p><h2 id="reportCrops">0</h2></div><div><p class="muted small">Animal Quantity</p><h2 id="reportAnimals">0</h2></div><div><p class="muted small">Community Posts</p><h2 id="reportPosts">0</h2></div></div>
+    <div style="margin-top:25px"><h3 style="margin-bottom:10px">Livestock Record Summary</h3><div id="reportAnimalList" class="muted small"></div></div>
+    <p class="muted small" style="margin-top:25px">Generated by Agro Doctor AI. This report includes information entered during the current browser session.</p>
+  </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="page">
-<h2 class="page-title">ℹ️ About Agro Doctor AI</h2>
-
-<div class="card">
-    <h2>🌱 Agro Doctor AI</h2>
-    <p>
-        Agro Doctor AI is a smart agriculture website concept designed
-        to support farmers with crop information, livestock management,
-        learning materials and farm records.
-    </p>
-
-    <h3 style="margin-top:20px;">Founder</h3>
-    <h2 style="color:var(--green);">MR BORA</h2>
-
-    <p>Smart Agriculture & Livestock Technology.</p>
-</div>
+<section class="page" id="about">
+  <div class="section-heading"><div><h2>ℹ️ About Us</h2><p>Learn more about Agro Doctor AI.</p></div></div>
+  <div class="card" style="text-align:center;padding:38px 22px">
+    <div class="about-logo" style="margin-left:auto;margin-right:auto">🌿</div>
+    <div class="benson">BENSON</div><div class="brand-subtitle">AGRICULTURE TECHNOLOGY</div>
+    <h2 style="margin:28px 0 12px;color:var(--dark)">About Agro Doctor AI</h2>
+    <p class="muted" style="max-width:700px;margin:auto;line-height:1.9;font-size:13px">Agro Doctor AI is an agricultural technology project designed to make farming information and farm management tools easier to access. The platform brings together crop information, livestock records, weather information, learning resources and agricultural guidance.</p>
+    <div class="grid grid-3" style="margin-top:30px;text-align:left">
+      <div style="background:var(--light);padding:20px;border-radius:14px"><div style="font-size:25px">🌱</div><h3 style="font-size:14px;margin:9px 0">Our Mission</h3><p class="muted small">Make useful agricultural information easier to access.</p></div>
+      <div style="background:var(--light);padding:20px;border-radius:14px"><div style="font-size:25px">💡</div><h3 style="font-size:14px;margin:9px 0">Our Vision</h3><p class="muted small">Support innovation and smarter agricultural practices.</p></div>
+      <div style="background:var(--light);padding:20px;border-radius:14px"><div style="font-size:25px">🤝</div><h3 style="font-size:14px;margin:9px 0">Our Goal</h3><p class="muted small">Connect farming knowledge with useful digital tools.</p></div>
+    </div>
+    <div style="margin-top:30px"><p class="muted small">FOUNDER</p><h2 style="color:var(--green);margin-top:6px">MR BORA</h2><p class="muted small" style="margin-top:8px">Founder of Agro Doctor AI</p></div>
+  </div>
 </section>
 
-</main>
 </div>
 
 <footer>
-    <h2>🌱 Agro Doctor AI</h2>
-    <h3>Founder: MR BORA</h3>
-    <p>Smart Agriculture & Livestock Technology</p>
-    <p>© 2026 Agro Doctor AI. All Rights Reserved.</p>
+  <strong style="color:var(--dark)">AGRO DOCTOR AI</strong><br>
+  Powered by BENSON Agriculture Technology<br>
+  Founder: MR BORA<br>
+  © 2026 Agro Doctor AI. All rights reserved.
 </footer>
+</main>
+</div>
 
 <script>
-let animals = [];
-let posts = [];
-let cropRecords = 0;
+// NAVIGATION
+const pages=document.querySelectorAll(".page");
+const navLinks=document.querySelectorAll(".nav-link");
+const pageTitle=document.getElementById("pageTitle");
 
-function showPage(pageId, button) {
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
+function showPage(id){
+  pages.forEach(p=>p.classList.remove("active"));
+  const page=document.getElementById(id);
+  if(!page)return;
+  page.classList.add("active");
+  navLinks.forEach(link=>link.classList.toggle("active",link.dataset.page===id));
+  const link=document.querySelector('.nav-link[data-page="'+id+'"]');
+  pageTitle.textContent=link?link.textContent.trim():"Dashboard";
+  document.getElementById("sidebar").classList.remove("open");
+  updateDashboard();
+  if(id==="weather"&&!weatherLoaded)loadWeather();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+navLinks.forEach(link=>link.addEventListener("click",e=>{e.preventDefault();showPage(link.dataset.page)}));
+function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
+
+// DATA
+let cropChecks=0;
+let animals=[];
+let posts=[];
+
+// PROFILE STORAGE
+let profilePhoto="";
+const profileFields=["farmerName","farmerPhone","farmerEmail","farmerLocation","farmerType"];
+
+function loadProfile(){
+  try{
+    const saved=JSON.parse(localStorage.getItem("agroProfile")||"{}");
+    profileFields.forEach(id=>{
+      document.getElementById(id).value=saved[id]||"";
+    });
+    profilePhoto=saved.photo||"";
+    updateProfileDisplay();
+  }catch(error){console.log("Profile could not be loaded",error)}
+}
+
+function updateProfileDisplay(){
+  const name=document.getElementById("farmerName").value.trim()||"Farmer Name";
+  const location=document.getElementById("farmerLocation").value.trim()||"Your farm location";
+  document.getElementById("profileDisplayName").textContent=name;
+  document.getElementById("profileDisplayLocation").textContent=location;
+
+  const avatar=document.getElementById("profileAvatar");
+  const topAvatar=document.getElementById("topAvatar");
+
+  if(profilePhoto){
+    avatar.innerHTML='<img src="'+profilePhoto+'" alt="Profile photo">';
+    topAvatar.innerHTML='<img src="'+profilePhoto+'" alt="Profile photo">';
+  }else{
+    avatar.textContent="👨‍🌾";
+    topAvatar.textContent=name.charAt(0).toUpperCase();
+  }
+}
+
+document.getElementById("profileImage").addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+  if(file.size>2*1024*1024){
+    alert("Please choose an image smaller than 2 MB.");
+    this.value="";
+    return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>{
+    profilePhoto=reader.result;
+    const preview=document.getElementById("profilePreview");
+    preview.src=profilePhoto;
+    preview.style.display="block";
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("profileForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const data={photo:profilePhoto};
+  profileFields.forEach(id=>data[id]=document.getElementById(id).value.trim());
+  try{
+    localStorage.setItem("agroProfile",JSON.stringify(data));
+    updateProfileDisplay();
+    const result=document.getElementById("profileResult");
+    result.style.display="block";
+    result.textContent="Profile saved successfully on this browser.";
+  }catch(error){
+    alert("Unable to save profile. The image may be too large for browser storage.");
+  }
+});
+
+function clearProfile(){
+  if(!confirm("Are you sure you want to clear your profile?"))return;
+  localStorage.removeItem("agroProfile");
+  profileFields.forEach(id=>document.getElementById(id).value="");
+  profilePhoto="";
+  document.getElementById("profilePreview").style.display="none";
+  document.getElementById("profileResult").style.display="none";
+  updateProfileDisplay();
+}
+loadProfile();
+
+// WEATHER USING OPEN-METEO
+let weatherLoaded=false;
+let weatherLatitude=null;
+let weatherLongitude=null;
+let weatherPlace="";
+
+function weatherDescription(code){
+  const descriptions={
+    0:["Clear sky","☀️"],1:["Mainly clear","🌤️"],2:["Partly cloudy","⛅"],3:["Overcast","☁️"],
+    45:["Fog","🌫️"],48:["Depositing rime fog","🌫️"],
+    51:["Light drizzle","🌦️"],53:["Drizzle","🌦️"],55:["Heavy drizzle","🌧️"],
+    61:["Slight rain","🌦️"],63:["Moderate rain","🌧️"],65:["Heavy rain","🌧️"],
+    71:["Slight snow","🌨️"],73:["Moderate snow","🌨️"],75:["Heavy snow","❄️"],
+    80:["Rain showers","🌦️"],81:["Moderate rain showers","🌧️"],82:["Heavy rain showers","🌧️"],
+    95:["Thunderstorm","⛈️"],96:["Thunderstorm with hail","⛈️"],99:["Heavy thunderstorm","⛈️"]
+  };
+  return descriptions[code]||["Variable conditions","🌤️"];
+}
+
+function dayName(dateString){
+  return new Date(dateString+"T12:00:00").toLocaleDateString(undefined,{weekday:"short"});
+}
+
+async function searchWeather(){
+  const city=document.getElementById("weatherCity").value.trim();
+  if(!city){alert("Please enter a city or town name.");return}
+  await getWeatherForCity(city);
+}
+
+async function getWeatherForCity(city){
+  const status=document.getElementById("weatherStatus");
+  const display=document.getElementById("weatherDisplay");
+  status.style.display="block";
+  status.textContent="Searching for weather information...";
+  display.style.display="none";
+
+  try{
+    const geoUrl="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language=en&format=json";
+    const geoResponse=await fetch(geoUrl);
+    if(!geoResponse.ok)throw new Error("Location search failed");
+    const geo=await geoResponse.json();
+
+    if(!geo.results||geo.results.length===0){
+      throw new Error("Location not found. Try another city name.");
+    }
+
+    const place=geo.results[0];
+    weatherLatitude=place.latitude;
+    weatherLongitude=place.longitude;
+    weatherPlace=[place.name,place.admin1,place.country].filter(Boolean).join(", ");
+
+    await loadWeather();
+  }catch(error){
+    status.style.display="block";
+    status.textContent=error.message+" Check your internet connection and try again.";
+  }
+}
+
+async function loadWeather(){
+  const status=document.getElementById("weatherStatus");
+  if(weatherLatitude===null||weatherLongitude===null){
+    const city=document.getElementById("weatherCity").value.trim();
+    if(city){await getWeatherForCity(city);return}
+    status.style.display="block";
+    status.textContent="Enter a city name above to view its weather.";
+    return;
+  }
+
+  status.style.display="block";
+  status.textContent="Loading latest weather...";
+  document.getElementById("weatherDisplay").style.display="none";
+
+  try{
+    const url="https://api.open-meteo.com/v1/forecast?latitude="+weatherLatitude+
+      "&longitude="+weatherLongitude+
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m"+
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"+
+      "&forecast_days=5&timezone=auto";
+
+    const response=await fetch(url);
+    if(!response.ok)throw new Error("Weather service is unavailable");
+    const data=await response.json();
+    const current=data.current;
+    const daily=data.daily;
+    const condition=weatherDescription(current.weather_code);
+
+    document.getElementById("weatherLocation").textContent="📍 "+weatherPlace;
+    document.getElementById("weatherTemp").textContent=Math.round(current.temperature_2m)+"°C";
+    document.getElementById("weatherDescription").textContent=condition[0];
+    document.getElementById("weatherIcon").textContent=condition[1];
+    document.getElementById("weatherHumidity").textContent=current.relative_humidity_2m+"%";
+    document.getElementById("weatherWind").textContent=current.wind_speed_10m+" km/h";
+    document.getElementById("weatherRain").textContent=(daily.precipitation_probability_max[0]??"--")+"%";
+    document.getElementById("weatherFeels").textContent=Math.round(current.apparent_temperature)+"°C";
+    document.getElementById("weatherRange").textContent=
+      "Today's range: "+Math.round(daily.temperature_2m_min[0])+"°C – "+Math.round(daily.temperature_2m_max[0])+"°C";
+
+    const forecast=document.getElementById("forecastGrid");
+    forecast.innerHTML="";
+    daily.time.forEach((date,index)=>{
+      const conditionDay=weatherDescription(daily.weather_code[index]);
+      const card=document.createElement("div");
+      card.className="card forecast-card";
+      card.innerHTML=
+        "<strong>"+(index===0?"Today":dayName(date))+"</strong>"+
+        '<div class="day-icon">'+conditionDay[1]+"</div>"+
+        "<p>"+conditionDay[0]+"</p>"+
+        '<div style="margin-top:10px;font-weight:700;color:var(--dark)">'+
+        Math.round(daily.temperature_2m_max[index])+"° / "+
+        Math.round(daily.temperature_2m_min[index])+"°</div>"+
+        '<p>Rain chance: '+(daily.precipitation_probability_max[index]??"--")+"%</p>";
+      forecast.appendChild(card);
     });
 
-    document.getElementById(pageId).classList.add('active');
-
-    document.querySelectorAll('.sidebar button').forEach(btn => {
-        btn.classList.remove('active');
-    });
-
-    if (button) button.classList.add('active');
-
-    if (pageId === 'analytics') drawChart();
-    updateDashboard();
+    status.style.display="none";
+    document.getElementById("weatherDisplay").style.display="block";
+    weatherLoaded=true;
+  }catch(error){
+    status.style.display="block";
+    status.textContent="Could not load weather. Please check your internet connection and try again.";
+  }
 }
 
-function previewImage(input, previewId) {
-    const preview = document.getElementById(previewId);
+document.getElementById("weatherCity").addEventListener("keydown",e=>{
+  if(e.key==="Enter")searchWeather();
+});
 
-    if (input.files && input.files[0]) {
-        preview.src = URL.createObjectURL(input.files[0]);
-        preview.style.display = 'block';
-    }
+// CROP IMAGE PREVIEW
+document.getElementById("cropImage").addEventListener("change",function(){
+  const file=this.files[0];
+  const preview=document.getElementById("cropPreview");
+  if(file){preview.src=URL.createObjectURL(file);preview.style.display="block"}
+  else preview.style.display="none";
+});
+
+// CROP CHECK DEMO
+document.getElementById("cropForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const crop=document.getElementById("cropName").value;
+  const problem=document.getElementById("cropProblem").value.toLowerCase();
+  let advice="More information is needed. Observe the leaves, stem, roots and soil moisture. A local agricultural expert can help confirm the cause.";
+
+  if(problem.includes("yellow")||problem.includes("njano"))
+    advice="Yellow leaves can be associated with water stress, nutrient problems or pests. Check soil moisture and inspect the plant. Ask an agricultural extension officer to confirm the cause.";
+  else if(problem.includes("dry")||problem.includes("kukauka"))
+    advice="Drying leaves may be related to insufficient water, heat, root problems or disease. Check soil moisture and inspect the plant.";
+  else if(problem.includes("spot")||problem.includes("madoa"))
+    advice="Leaf spots can have different causes. Observe whether the spots are spreading and seek local agricultural advice.";
+
+  cropChecks++;
+  const result=document.getElementById("cropResult");
+  result.style.display="block";
+  result.textContent="General guidance for "+crop+": "+advice+" This is a demo suggestion, not an AI diagnosis.";
+  updateDashboard();
+});
+
+// LIVESTOCK
+document.getElementById("animalForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  animals.push({
+    name:document.getElementById("animalName").value.trim(),
+    type:document.getElementById("animalType").value,
+    quantity:Number(document.getElementById("animalQuantity").value),
+    notes:document.getElementById("animalNotes").value.trim()
+  });
+  this.reset();
+  renderAnimals();
+  updateDashboard();
+});
+
+function renderAnimals(){
+  const table=document.getElementById("animalTable");
+  if(!animals.length){
+    table.innerHTML='<tr><td colspan="5" style="padding:15px;color:#718078">No animal records yet.</td></tr>';
+    return;
+  }
+  table.innerHTML=animals.map((a,i)=>`
+    <tr style="border-bottom:1px solid #e5ece7">
+      <td style="padding:12px">${escapeHTML(a.name)}</td>
+      <td style="padding:12px">${escapeHTML(a.type)}</td>
+      <td style="padding:12px">${a.quantity}</td>
+      <td style="padding:12px">${escapeHTML(a.notes||"-")}</td>
+      <td style="padding:12px"><button class="btn btn-light" onclick="deleteAnimal(${i})">Delete</button></td>
+    </tr>`).join("");
+}
+function deleteAnimal(index){animals.splice(index,1);renderAnimals();updateDashboard()}
+
+// CHAT DEMO
+function sendMessage(){
+  const input=document.getElementById("chatInput");
+  const message=input.value.trim();
+  if(!message)return;
+  addMessage(message,"user");
+  input.value="";
+  const lower=message.toLowerCase();
+  let answer="Please provide the crop or animal type and describe the situation. This demo assistant provides general information only.";
+  if(lower.includes("maize")||lower.includes("mahindi"))answer="Maize production benefits from suitable seed varieties, good soil preparation, correct spacing and regular field monitoring.";
+  else if(lower.includes("tomato")||lower.includes("nyanya"))answer="Tomatoes need suitable sunlight, well-managed watering and regular inspection for pests and diseases.";
+  else if(lower.includes("goat")||lower.includes("mbuzi"))answer="Goats need clean shelter, suitable feed, clean water and regular veterinary checks.";
+  else if(lower.includes("chicken")||lower.includes("kuku"))answer="Good poultry management includes clean housing, balanced feed, clean water and veterinary advice about vaccination.";
+  else if(lower.includes("soil")||lower.includes("udongo"))answer="Healthy soil management includes adding suitable organic matter, preventing erosion and checking soil fertility.";
+  else if(lower.includes("weather")||lower.includes("hali ya hewa"))answer="Open the Weather Conditions section to search for current weather and a five-day forecast.";
+  setTimeout(()=>addMessage(answer,"bot"),250);
+}
+function addMessage(text,type){
+  const box=document.getElementById("chatWindow");
+  const div=document.createElement("div");
+  div.className="message "+type;
+  div.textContent=text;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
+
+function voiceInput(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){alert("Voice input is not supported in this browser.");return}
+  const recognition=new SpeechRecognition();
+  recognition.lang="en-US";
+  recognition.onresult=e=>document.getElementById("chatInput").value=e.results[0][0].transcript;
+  recognition.start();
 }
 
-function cropCheck() {
-    const problem = document.getElementById('cropProblem').value;
-    const image = document.getElementById('cropImage').files[0];
+// COMMUNITY
+document.getElementById("postForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const text=document.getElementById("postText").value.trim();
+  const file=document.getElementById("postImage").files[0];
+  if(!text)return;
+  posts.unshift({text,image:file?URL.createObjectURL(file):""});
+  this.reset();
+  renderPosts();
+  updateDashboard();
+});
+function renderPosts(){
+  const container=document.getElementById("postsContainer");
+  if(!posts.length){
+    container.innerHTML='<div class="card"><p class="muted small">No posts yet. Be the first to share!</p></div>';
+    return;
+  }
+  container.innerHTML=posts.map(post=>`
+    <div class="card post">
+      <strong style="font-size:13px">🌿 Farm Community Member</strong>
+      <p style="font-size:13px;line-height:1.7;margin-top:10px">${escapeHTML(post.text)}</p>
+      ${post.image?'<img class="post-image" src="'+post.image+'" alt="Community post">':""}
+      <div class="post-actions"><button onclick="likePost(this)">♡ Like</button></div>
+    </div>`).join("");
+}
+function likePost(button){button.textContent=button.textContent.includes("Liked")?"♡ Like":"♥ Liked"}
 
-    if (!image || !problem.trim()) {
-        alert('Please upload an image and describe the crop problem.');
-        return;
-    }
-
-    cropRecords++;
-
-    document.getElementById('cropResult').innerHTML =
-        '<h3>Crop information received</h3>' +
-        '<p>Your crop image and description have been added to this demo session.</p>' +
-        '<p>For a reliable diagnosis, contact an agricultural extension officer.</p>';
-
-    updateDashboard();
+// COUNTERS AND REPORTS
+function updateDashboard(){
+  const totalAnimals=animals.reduce((sum,a)=>sum+a.quantity,0);
+  const values={
+    cropCount:cropChecks,animalCount:totalAnimals,postCount:posts.length,
+    analyticsCrops:cropChecks,analyticsAnimals:totalAnimals,analyticsPosts:posts.length,
+    reportCrops:cropChecks,reportAnimals:totalAnimals,reportPosts:posts.length
+  };
+  Object.entries(values).forEach(([id,value])=>{
+    document.getElementById(id).textContent=value;
+  });
+  document.getElementById("reportAnimalList").innerHTML=animals.length?
+    animals.map(a=>"<p style='padding:7px 0;border-bottom:1px solid #e5ece7'>"+escapeHTML(a.name)+" — "+escapeHTML(a.type)+" — Quantity: "+a.quantity+"</p>").join("")
+    :"No records available.";
 }
 
-function addAnimal() {
-    const name = document.getElementById('animalName').value;
-    const type = document.getElementById('animalType').value;
-    const quantity = Number(document.getElementById('animalQuantity').value);
-    const notes = document.getElementById('animalNotes').value;
-
-    if (!name.trim() || !type || !Number.isInteger(quantity) || quantity < 1) {
-        alert('Please enter a name, animal type and valid quantity.');
-        return;
-    }
-
-    animals.push({name, type, quantity, notes});
-
-    document.getElementById('animalName').value = '';
-    document.getElementById('animalType').value = '';
-    document.getElementById('animalQuantity').value = '';
-    document.getElementById('animalNotes').value = '';
-
-    displayAnimals();
-    updateDashboard();
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
 }
 
-function displayAnimals() {
-    const list = document.getElementById('animalList');
-    list.innerHTML = '';
-
-    animals.forEach(animal => {
-        const item = document.createElement('div');
-        item.className = 'record';
-
-        const title = document.createElement('h3');
-        title.textContent = animal.name + ' - ' + animal.type;
-
-        const quantity = document.createElement('p');
-        quantity.textContent = 'Quantity: ' + animal.quantity;
-
-        const notes = document.createElement('p');
-        notes.textContent = 'Notes: ' + (animal.notes || 'None');
-
-        item.append(title, quantity, notes);
-        list.appendChild(item);
-    });
-}
-
-function sendMessage() {
-    const input = document.getElementById('chatInput');
-    const messages = document.getElementById('chatMessages');
-    const question = input.value.trim();
-
-    if (!question) return;
-
-    const user = document.createElement('div');
-    user.className = 'message user-message';
-    user.textContent = question;
-    messages.appendChild(user);
-
-    const reply = document.createElement('div');
-    reply.className = 'message';
-
-    const lower = question.toLowerCase();
-
-    if (lower.includes('maize') || lower.includes('mahindi')) {
-        reply.textContent = 'For maize farming, use suitable seeds, prepare the soil well and follow local agricultural advice.';
-    } else if (lower.includes('chicken') || lower.includes('kuku')) {
-        reply.textContent = 'Keep chicken housing clean, provide clean water and balanced feed, and ask a veterinarian about vaccination.';
-    } else if (lower.includes('tomato') || lower.includes('nyanya')) {
-        reply.textContent = 'Tomatoes need suitable soil, adequate water and regular monitoring for pests and diseases.';
-    } else if (lower.includes('goat') || lower.includes('mbuzi')) {
-        reply.textContent = 'Provide goats with clean water, suitable feed, shelter and regular veterinary care.';
-    } else {
-        reply.textContent = 'Thank you for your question. Please provide more details about your crop or animal. For diagnosis, consult an agricultural or veterinary expert.';
-    }
-
-    messages.appendChild(reply);
-    input.value = '';
-    messages.scrollTop = messages.scrollHeight;
-}
-
-function startVoice() {
-    const SpeechRecognition =
-        window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-        alert('Voice input is not supported in this browser.');
-        return;
-    }
-
-    const recognition = new SpeechRecognition();
-    recognition.lang = 'en-US';
-    recognition.onresult = function(event) {
-        document.getElementById('chatInput').value =
-            event.results[0][0].transcript;
-    };
-
-    recognition.start();
-}
-
-function addPost() {
-    const name = document.getElementById('postName').value.trim();
-    const description = document.getElementById('postDescription').value.trim();
-    const imageFile = document.getElementById('postImage').files[0];
-
-    if (!name || !description || !imageFile) {
-        alert('Please enter your name, description and select an image.');
-        return;
-    }
-
-    if (!imageFile.type.startsWith('image/')) {
-        alert('Please select a valid image.');
-        return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function(event) {
-        posts.unshift({
-            name,
-            description,
-            image: event.target.result,
-            likes: 0
-        });
-
-        document.getElementById('postName').value = '';
-        document.getElementById('postDescription').value = '';
-        document.getElementById('postImage').value = '';
-
-        displayPosts();
-        updateDashboard();
-    };
-
-    reader.readAsDataURL(imageFile);
-}
-
-function displayPosts() {
-    const container = document.getElementById('communityPosts');
-    container.innerHTML = '';
-
-    posts.forEach((post, index) => {
-        const card = document.createElement('div');
-        card.className = 'post';
-
-        const title = document.createElement('h3');
-        title.textContent = '👨‍🌾 ' + post.name;
-
-        const description = document.createElement('p');
-        description.textContent = post.description;
-
-        const image = document.createElement('img');
-        image.src = post.image;
-        image.alt = 'Farm community post';
-
-        const like = document.createElement('button');
-        like.className = 'primary';
-        like.textContent = '❤️ Like (' + post.likes + ')';
-
-        like.onclick = function() {
-            post.likes++;
-            displayPosts();
-        };
-
-        card.append(title, description, image, like);
-        container.appendChild(card);
-    });
-}
-
-function updateDashboard() {
-    const totalAnimals = animals.reduce((sum, animal) => sum + animal.quantity, 0);
-
-    document.getElementById('animalCount').textContent = totalAnimals;
-    document.getElementById('cropCount').textContent = cropRecords;
-    document.getElementById('postCount').textContent = posts.length;
-
-    document.getElementById('analyticsCrops').textContent = cropRecords;
-    document.getElementById('analyticsAnimals').textContent = totalAnimals;
-
-    document.getElementById('reportAnimals').textContent = totalAnimals;
-    document.getElementById('reportPosts').textContent = posts.length;
-}
-
-function drawChart() {
-    const canvas = document.getElementById('farmChart');
-    const ctx = canvas.getContext('2d');
-
-    const width = canvas.width;
-    const height = canvas.height;
-
-    ctx.clearRect(0, 0, width, height);
-
-    const values = [
-        {label: 'Crops', value: cropRecords},
-        {label: 'Animals', value: animals.reduce((s,a) => s+a.quantity,0)},
-        {label: 'Posts', value: posts.length}
-    ];
-
-    const max = Math.max(5, ...values.map(item => item.value));
-
-    values.forEach((item, index) => {
-        const x = 70 + index * 180;
-        const barHeight = (item.value / max) * 150;
-
-        ctx.fillStyle = '#16803c';
-        ctx.fillRect(x, height - 45 - barHeight, 75, barHeight);
-
-        ctx.fillStyle = '#26352a';
-        ctx.font = '15px Arial';
-        ctx.fillText(item.label, x, height - 18);
-        ctx.fillText(String(item.value), x + 25, height - 55 - barHeight);
-    });
-}
-
-function printReport() {
-    window.print();
-}
-
+// START
+renderAnimals();
+renderPosts();
 updateDashboard();
 </script>
-
 </body>
 </html>
