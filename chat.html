@@ -254,8 +254,7 @@ input {
 // 1. BACKEND URL
 // ==================================
 
-// BADILISHA HAPA UWEKE LINK YAKO YA RENDER
-const API_URL = "https://WEKA-JINA-LA-BACKEND.onrender.com";
+const API_URL = "https://daktari-backend.onrender.com";
 
 // ==================================
 // 2. SETTINGS
@@ -380,7 +379,7 @@ function ask(text) {
 }
 
 // ==================================
-// 8. SEND MESSAGE TO REAL AI
+// 8. SEND MESSAGE TO BACKEND
 // ==================================
 
 async function sendMessage() {
@@ -388,22 +387,17 @@ async function sendMessage() {
  if(busy) return;
 
  const input = document.getElementById("question");
-
  const button = document.getElementById("sendButton");
-
  const text = input.value.trim();
 
  if(!text) return;
 
- // Show user message
  addMessage(text,"user");
 
  input.value = "";
 
  busy = true;
-
  button.disabled = true;
-
  button.textContent = "...";
 
  const status = document.getElementById("status");
@@ -422,7 +416,6 @@ async function sendMessage() {
 
  try {
 
-  // Send question to FastAPI backend
   const response = await fetch(API_URL + "/jibu", {
 
    method: "POST",
@@ -432,11 +425,8 @@ async function sendMessage() {
    },
 
    body: JSON.stringify({
-
     swali: text,
-
-    sauti: true
-
+    sauti: false
    })
 
   });
@@ -447,7 +437,6 @@ async function sendMessage() {
 
   const data = await response.json();
 
-  // Choose language response
   const answer =
    lang === "sw"
    ? data.kiswahili
@@ -457,40 +446,32 @@ async function sendMessage() {
    throw new Error("AI did not return an answer.");
   }
 
-  // Show AI response
   loading.textContent = answer;
 
-  // Audio button
-  const audioButton = document.createElement("button");
-
-  audioButton.className = "audio-button";
-
-  audioButton.textContent =
+  // Add audio button only if audio exists
+  const audioData =
    lang === "sw"
-   ? "🔊 Sikiliza jibu"
-   : "🔊 Listen to answer";
+   ? data.sauti_sw
+   : data.sauti_en;
 
-  audioButton.onclick = function() {
+  if(audioData) {
 
-   const audioData =
+   const audioButton = document.createElement("button");
+
+   audioButton.className = "audio-button";
+
+   audioButton.textContent =
     lang === "sw"
-    ? data.sauti_sw
-    : data.sauti_en;
+    ? "🔊 Sikiliza jibu"
+    : "🔊 Listen to answer";
 
-   if(audioData) {
+   audioButton.onclick = function() {
     playAudio(audioData);
-   } else {
-    alert(
-     lang === "sw"
-     ? "Sauti haipatikani kwa sasa."
-     : "Audio is not available right now."
-    );
-   }
-  };
+   };
 
-  loading.appendChild(document.createElement("br"));
-
-  loading.appendChild(audioButton);
+   loading.appendChild(document.createElement("br"));
+   loading.appendChild(audioButton);
+  }
 
   status.textContent =
    lang === "sw"
@@ -514,14 +495,45 @@ async function sendMessage() {
  } finally {
 
   busy = false;
-
   button.disabled = false;
-
   button.textContent = "➤";
-
   input.focus();
  }
 }
+
+// ==================================
+// 9. CHECK BACKEND CONNECTION
+// ==================================
+
+async function checkBackend() {
+
+ const status = document.getElementById("status");
+
+ try {
+
+  const response = await fetch(API_URL + "/health");
+
+  if(!response.ok) {
+   throw new Error("Backend unavailable");
+  }
+
+  status.textContent =
+   lang === "sw"
+   ? "● Backend iko tayari"
+   : "● Backend is online";
+
+ } catch(error) {
+
+  status.textContent =
+   lang === "sw"
+   ? "● Backend haipatikani"
+   : "● Backend unavailable";
+
+  console.error("Backend check:",error);
+ }
+}
+
+checkBackend();
 
 </script>
 
