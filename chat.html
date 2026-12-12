@@ -7,7 +7,7 @@
 <title>Agro Doctor AI Chat</title>
 
 <style>
-:root{
+:root {
  --bg:#f0f6ed;
  --card:#fff;
  --text:#183b22;
@@ -15,7 +15,8 @@
  --green:#75b94f;
  --nav:#173e23;
 }
-body.dark{
+
+body.dark {
  --bg:#101a13;
  --card:#203126;
  --text:#e6f2e5;
@@ -23,14 +24,17 @@ body.dark{
  --green:#8dcc63;
  --nav:#0d1b12;
 }
-*{box-sizing:border-box}
-body{
+
+* {box-sizing:border-box}
+
+body {
  margin:0;
  font-family:Arial,sans-serif;
  background:var(--bg);
  color:var(--text);
 }
-.app{
+
+.app {
  max-width:480px;
  margin:auto;
  height:100dvh;
@@ -38,7 +42,8 @@ body{
  flex-direction:column;
  background:var(--bg);
 }
-header{
+
+header {
  background:var(--nav);
  color:white;
  padding:18px;
@@ -46,66 +51,91 @@ header{
  align-items:center;
  justify-content:space-between;
 }
-header h3{margin:0}
-header button{
+
+header h3 {margin:0}
+
+header button {
  border:0;
  border-radius:15px;
  padding:9px;
  background:#ffffff20;
  color:white;
+ cursor:pointer;
 }
-.status{font-size:12px;color:#b9e6a8;margin-top:5px}
-main{
+
+.status {
+ font-size:12px;
+ color:#b9e6a8;
+ margin-top:5px;
+}
+
+main {
  flex:1;
  overflow-y:auto;
  padding:18px;
 }
-.welcome{
+
+.welcome {
  text-align:center;
  padding:25px 10px;
 }
-.logo{font-size:48px}
-.welcome h2{font-size:21px}
-.welcome p{font-size:13px;color:var(--muted)}
-.message{
- max-width:85%;
+
+.logo {font-size:48px}
+
+.welcome h2 {font-size:21px}
+
+.welcome p {
+ font-size:13px;
+ color:var(--muted);
+}
+
+.message {
+ max-width:88%;
  padding:13px;
  border-radius:17px;
  margin:12px 0;
  font-size:14px;
  line-height:1.5;
  white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-.bot{
+
+.bot {
  background:var(--card);
  border:1px solid #8882;
 }
-.user{
+
+.user {
  background:var(--green);
  color:#173b20;
  margin-left:auto;
 }
-.suggestions{
+
+.suggestions {
  display:flex;
  flex-wrap:wrap;
  gap:8px;
 }
-.suggestions button{
+
+.suggestions button {
  background:var(--card);
  color:var(--text);
  border:1px solid #8885;
  border-radius:20px;
  padding:10px;
  font-size:12px;
+ cursor:pointer;
 }
-footer{
+
+footer {
  background:var(--card);
  padding:13px;
  display:flex;
  gap:8px;
  border-top:1px solid #8883;
 }
-input{
+
+input {
  flex:1;
  min-width:0;
  padding:13px;
@@ -115,31 +145,55 @@ input{
  color:var(--text);
  outline:none;
 }
-.send{
+
+.send {
  border:0;
  border-radius:50%;
  width:45px;
  background:var(--green);
  font-size:20px;
+ cursor:pointer;
 }
-.note{
+
+.send:disabled {
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.note {
  font-size:10px;
  text-align:center;
  color:var(--muted);
  padding:5px;
  background:var(--card);
 }
+
+.audio-button {
+ margin-top:9px;
+ padding:8px 12px;
+ border:0;
+ border-radius:15px;
+ background:var(--green);
+ color:#173b20;
+ cursor:pointer;
+}
+
+@media(max-width:480px) {
+ .app {width:100%}
+}
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
 <header>
  <div>
   <h3>🤖 AGRO DOCTOR AI</h3>
-  <div class="status" id="status">● Msaidizi wa kilimo</div>
+  <div class="status" id="status">● Connecting...</div>
  </div>
+
  <div>
   <button onclick="language()">SW/EN</button>
   <button onclick="theme()">🌙</button>
@@ -147,27 +201,45 @@ input{
 </header>
 
 <main id="chat">
- <div class="welcome">
+
+ <div class="welcome" id="welcome">
   <div class="logo">🌱</div>
   <h2 id="welcomeTitle">Karibu Agro Doctor AI!</h2>
   <p id="welcomeText">
-   Uliza swali lolote kuhusu kilimo na ufugaji.
+   Uliza swali kuhusu kilimo, ufugaji na hali ya hewa.
   </p>
  </div>
 
- <div class="suggestions">
-  <button onclick="ask('Magonjwa ya nyanya')">🌱 Magonjwa ya mimea</button>
-  <button onclick="ask('Afya ya kuku')">🐔 Afya ya kuku</button>
-  <button onclick="ask('Lishe ya ngombe')">🐄 Lishe ya mifugo</button>
-  <button onclick="ask('Mbolea bora')">🌾 Mbolea</button>
+ <div class="suggestions" id="suggestions">
+  <button onclick="ask('Magonjwa ya nyanya')">
+   🌱 Magonjwa ya mimea
+  </button>
+
+  <button onclick="ask('Afya ya kuku')">
+   🐔 Afya ya kuku
+  </button>
+
+  <button onclick="ask('Lishe ya ngombe')">
+   🐄 Lishe ya mifugo
+  </button>
+
+  <button onclick="ask('Mbolea bora')">
+   🌾 Mbolea
+  </button>
  </div>
+
 </main>
 
 <footer>
- <input id="question"
- placeholder="Andika swali lako..."
- onkeydown="if(event.key==='Enter')sendMessage()">
- <button class="send" onclick="sendMessage()">➤</button>
+ <input
+  id="question"
+  placeholder="Andika swali lako..."
+  autocomplete="off"
+  onkeydown="if(event.key==='Enter')sendMessage()"
+ >
+
+ <button class="send" id="sendButton"
+  onclick="sendMessage()">➤</button>
 </footer>
 
 <div class="note" id="note">
@@ -177,75 +249,281 @@ input{
 </div>
 
 <script>
-let lang=localStorage.getItem("agroLanguage")||"sw";
 
-function language(){
- lang=lang==="sw"?"en":"sw";
+// ==================================
+// 1. BACKEND URL
+// ==================================
+
+// BADILISHA HAPA UWEKE LINK YAKO YA RENDER
+const API_URL = "https://WEKA-JINA-LA-BACKEND.onrender.com";
+
+// ==================================
+// 2. SETTINGS
+// ==================================
+
+let lang = localStorage.getItem("agroLanguage") || "sw";
+let busy = false;
+
+// ==================================
+// 3. LANGUAGE
+// ==================================
+
+function language() {
+ lang = lang === "sw" ? "en" : "sw";
+
  localStorage.setItem("agroLanguage",lang);
+
  updateLanguage();
 }
 
-function updateLanguage(){
- document.documentElement.lang=lang;
- document.getElementById("welcomeTitle").textContent=
- lang==="sw"?"Karibu Agro Doctor AI!":"Welcome to Agro Doctor AI!";
- document.getElementById("welcomeText").textContent=
- lang==="sw"?
- "Uliza swali lolote kuhusu kilimo na ufugaji.":
- "Ask any question about agriculture and livestock.";
- document.getElementById("question").placeholder=
- lang==="sw"?"Andika swali lako...":"Type your question...";
- document.getElementById("status").textContent=
- lang==="sw"?"● Msaidizi wa kilimo":"● Agriculture assistant";
- document.getElementById("note").textContent=
- lang==="sw"?
- "AI inaweza kukosea. Thibitisha ushauri muhimu na mtaalamu.":
- "AI can make mistakes. Verify important advice with an expert.";
+function updateLanguage() {
+
+ document.documentElement.lang = lang;
+
+ document.getElementById("welcomeTitle").textContent =
+ lang === "sw"
+ ? "Karibu Agro Doctor AI!"
+ : "Welcome to Agro Doctor AI!";
+
+ document.getElementById("welcomeText").textContent =
+ lang === "sw"
+ ? "Uliza swali kuhusu kilimo, ufugaji na hali ya hewa."
+ : "Ask about agriculture, livestock and weather.";
+
+ document.getElementById("question").placeholder =
+ lang === "sw"
+ ? "Andika swali lako..."
+ : "Type your question...";
+
+ document.getElementById("status").textContent =
+ lang === "sw"
+ ? "● Msaidizi wa kilimo"
+ : "● Agriculture assistant";
+
+ document.getElementById("note").textContent =
+ lang === "sw"
+ ? "AI inaweza kukosea. Thibitisha ushauri muhimu na mtaalamu."
+ : "AI can make mistakes. Verify important advice with an expert.";
 }
 
-function theme(){
+// ==================================
+// 4. DARK MODE
+// ==================================
+
+function theme() {
+
  document.body.classList.toggle("dark");
+
  localStorage.setItem(
- "agroChatTheme",
- document.body.classList.contains("dark")?"dark":"light"
+  "agroChatTheme",
+  document.body.classList.contains("dark")
+  ? "dark"
+  : "light"
  );
 }
 
-if(localStorage.getItem("agroChatTheme")==="dark"){
+if(localStorage.getItem("agroChatTheme") === "dark") {
  document.body.classList.add("dark");
 }
+
 updateLanguage();
 
-function addMessage(text,type){
- const main=document.getElementById("chat");
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=text;
+// ==================================
+// 5. ADD MESSAGE
+// ==================================
+
+function addMessage(text,type) {
+
+ const main = document.getElementById("chat");
+
+ const div = document.createElement("div");
+
+ div.className = "message " + type;
+
+ div.textContent = text;
+
  main.appendChild(div);
- main.scrollTop=main.scrollHeight;
+
+ main.scrollTop = main.scrollHeight;
+
+ return div;
 }
 
-function ask(text){
- document.getElementById("question").value=text;
+// ==================================
+// 6. PLAY AI AUDIO
+// ==================================
+
+function playAudio(base64Audio) {
+
+ if(!base64Audio) return;
+
+ const audio = new Audio(
+  "data:audio/mpeg;base64," + base64Audio
+ );
+
+ audio.play().catch(error => {
+  console.error("Audio playback error:",error);
+ });
+}
+
+// ==================================
+// 7. QUICK QUESTIONS
+// ==================================
+
+function ask(text) {
+
+ if(busy) return;
+
+ document.getElementById("question").value = text;
+
  sendMessage();
 }
 
-async function sendMessage(){
- const input=document.getElementById("question");
- const text=input.value.trim();
- if(!text)return;
+// ==================================
+// 8. SEND MESSAGE TO REAL AI
+// ==================================
 
+async function sendMessage() {
+
+ if(busy) return;
+
+ const input = document.getElementById("question");
+
+ const button = document.getElementById("sendButton");
+
+ const text = input.value.trim();
+
+ if(!text) return;
+
+ // Show user message
  addMessage(text,"user");
- input.value="";
 
- addMessage(
- lang==="sw"?
- "Ujumbe umepokelewa. AI itaunganishwa baada ya kuweka backend.":
- "Message received. AI will be connected after backend setup.",
- "bot"
+ input.value = "";
+
+ busy = true;
+
+ button.disabled = true;
+
+ button.textContent = "...";
+
+ const status = document.getElementById("status");
+
+ status.textContent =
+ lang === "sw"
+ ? "● AI inafikiria..."
+ : "● AI is thinking...";
+
+ const loading = addMessage(
+  lang === "sw"
+  ? "Tafadhali subiri, BENSON AI inatafuta jibu..."
+  : "Please wait, BENSON AI is preparing an answer...",
+  "bot"
  );
+
+ try {
+
+  // Send question to FastAPI backend
+  const response = await fetch(API_URL + "/jibu", {
+
+   method: "POST",
+
+   headers: {
+    "Content-Type": "application/json"
+   },
+
+   body: JSON.stringify({
+
+    swali: text,
+
+    sauti: true
+
+   })
+
+  });
+
+  if(!response.ok) {
+   throw new Error("Server error: " + response.status);
+  }
+
+  const data = await response.json();
+
+  // Choose language response
+  const answer =
+   lang === "sw"
+   ? data.kiswahili
+   : data.english;
+
+  if(!answer) {
+   throw new Error("AI did not return an answer.");
+  }
+
+  // Show AI response
+  loading.textContent = answer;
+
+  // Audio button
+  const audioButton = document.createElement("button");
+
+  audioButton.className = "audio-button";
+
+  audioButton.textContent =
+   lang === "sw"
+   ? "🔊 Sikiliza jibu"
+   : "🔊 Listen to answer";
+
+  audioButton.onclick = function() {
+
+   const audioData =
+    lang === "sw"
+    ? data.sauti_sw
+    : data.sauti_en;
+
+   if(audioData) {
+    playAudio(audioData);
+   } else {
+    alert(
+     lang === "sw"
+     ? "Sauti haipatikani kwa sasa."
+     : "Audio is not available right now."
+    );
+   }
+  };
+
+  loading.appendChild(document.createElement("br"));
+
+  loading.appendChild(audioButton);
+
+  status.textContent =
+   lang === "sw"
+   ? "● AI iko tayari"
+   : "● AI is ready";
+
+ } catch(error) {
+
+  console.error("Chat error:",error);
+
+  loading.textContent =
+   lang === "sw"
+   ? "Samahani, imeshindikana kuwasiliana na AI. Hakikisha backend yako ya Render imewashwa na URL ni sahihi. Jaribu tena."
+   : "Sorry, unable to connect to AI. Check your Render backend and URL, then try again.";
+
+  status.textContent =
+   lang === "sw"
+   ? "● Tatizo la connection"
+   : "● Connection problem";
+
+ } finally {
+
+  busy = false;
+
+  button.disabled = false;
+
+  button.textContent = "➤";
+
+  input.focus();
+ }
 }
+
 </script>
+
 </body>
-  </html>
-  
+</html>
