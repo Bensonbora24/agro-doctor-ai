@@ -1,39 +1,243 @@
+
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agro AI</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Doctor AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f8f2;
+    color: #263b2b;
+}
+
+header {
+    background: #176b3a;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+}
+
+.hero {
+    padding: 85px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #176b3a;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #176b3a;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.hero img {
+    width: 45%;
+    border-radius: 15px;
+}
+
+.services {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.services h2 {
+    color: #176b3a;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.card h3 {
+    margin: 15px 0;
+    color: #176b3a;
+}
+
+.diagnosis {
+    background: white;
+    margin: 50px 8%;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.diagnosis input {
+    display: block;
+    margin: 20px auto;
+    padding: 12px;
+    max-width: 350px;
+    width: 100%;
+}
+
+footer {
+    background: #176b3a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:700px) {
+    .hero {
+        flex-direction: column;
+    }
+
+    .hero img {
+        width: 100%;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <main>
-    <h1>Agro AI 🌱🐄</h1>
-    <p class="sub">Uliza kuhusu mimea na mifugo, kwa kuandika au kwa sauti</p>
 
-    <div class="row">
-      <input id="swali" placeholder="Andika au bonyeza 🎤 kuongea..." autocomplete="off">
-      <button id="mic" class="mic" onclick="anzaKusikiliza()" title="Ongea">🎤</button>
-      <button id="btn" onclick="uliza()">Uliza</button>
+<header>
+    <div class="logo">🌱 Agro Doctor AI</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#diagnosis">Diagnosis</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Smart Farming With Agro Doctor AI</h1>
+
+        <p>
+        Welcome to Agro Doctor AI.
+        Discover crop diseases, get farming advice
+        and improve your agricultural productivity
+        using Artificial Intelligence.
+        </p>
+
+        <a href="#diagnosis">
+            <button class="btn">Get Started</button>
+        </a>
     </div>
 
-    <div class="opts">
-      <label>Lugha ya kuongea:
-        <select id="lugha">
-          <option value="sw-TZ">Kiswahili</option>
-          <option value="en-US">English</option>
-        </select>
-      </label>
-      <label><input type="checkbox" id="sauti" checked> Soma jibu kwa sauti</label>
-      <label><input type="checkbox" id="auto" checked> Tuma moja kwa moja baada ya kuongea</label>
-    </div>
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+    alt="Green Agriculture">
+</section>
 
-    <div id="hali"></div>
-    <div id="matokeo" hidden>
-      <div class="box"><b>🇹🇿 Kiswahili</b><p id="sw"></p></div>
-      <div class="box"><b>🇬🇧 English</b><p id="en"></p></div>
+<section class="services" id="services">
+    <h2>Our Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h1>🌿</h1>
+            <h3>Disease Detection</h3>
+            <p>Identify possible crop diseases.</p>
+        </div>
+
+        <div class="card">
+            <h1>🤖</h1>
+            <h3>AI Farming Advice</h3>
+            <p>Get intelligent agricultural guidance.</p>
+        </div>
+
+        <div class="card">
+            <h1>🌾</h1>
+            <h3>Crop Management</h3>
+            <p>Learn how to manage your crops.</p>
+        </div>
+
     </div>
-  </main>
-  <script src="script.js"></script>
+</section>
+
+<section class="diagnosis" id="diagnosis">
+    <h2>Check Your Crop Health</h2>
+
+    <p>Upload a crop image to get started.</p>
+
+    <input type="file" accept="image/*" id="cropImage">
+
+    <button class="btn" onclick="checkCrop()">
+        Analyze Crop
+    </button>
+
+    <p id="result"></p>
+</section>
+
+<footer id="contact">
+    <p>© 2026 Agro Doctor AI | Smart Agriculture Technology</p>
+</footer>
+
+<script>
+function checkCrop() {
+    const image = document.getElementById("cropImage");
+
+    if (!image.files.length) {
+        alert("Please upload a crop image first.");
+        return;
+    }
+
+    document.getElementById("result").innerText =
+    "Image uploaded successfully. Connect an AI model to analyze the crop.";
+}
+</script>
+
 </body>
 </html>
